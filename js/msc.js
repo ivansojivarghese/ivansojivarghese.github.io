@@ -138,11 +138,6 @@ var wH = window.outerHeight, // height
                     title: "Strategizing Federated Learning Systems for Data Sharing Across Major Industries",
                     source: "Medium",
                     link: "https://medium.com/@liam_47336/strategizing-federated-learning-systems-for-data-sharing-across-major-industries-e008990209df"
-                },
-                {
-                    title: "Transformer-Based Approaches for Sentiment Analysis in Low-Data, Cross-Domain Settings",
-                    source: "Ready Tensor",
-                    link: "https://app.readytensor.ai/publications/transformer-based-approaches-for-sentiment-analysis-in-low-data-cross-domain-settings-aEudf65vfQ6E"
                 }
             ],
 
