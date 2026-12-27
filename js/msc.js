@@ -48,6 +48,7 @@ var wH = window.outerHeight, // height
             // work : ["web dev", "designer", "photog", "barista", "player"], // work labels
             // work: ["fullstack", "backend", "systems", "cloud", "ai/ml/data"], // work labels
 
+            linkedinFollowersCount: 934, // Set your current LinkedIn follower count manually.
             headline: "software, ai & ml engineering", // profile headline
             headline_Secondary: "app dev @ ibm", // profile headline secondary
             openToWork: false, // open to work status

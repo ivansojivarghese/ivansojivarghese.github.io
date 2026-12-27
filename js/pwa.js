@@ -2590,9 +2590,10 @@ async function fetchGitHubStats() {
     const reposCount = document.querySelector('.pwa #githubReposCount');
     const commitsYear = document.querySelector('.pwa #githubCommitsYear');
     const followersCount = document.querySelector('.pwa #githubFollowersCount');
+    const followersLabel = document.querySelector('.pwa #githubFollowersLabel');
     const githubStats = document.querySelector('.pwa .githubStats');
 
-    if (!reposCount || !commitsYear || !followersCount) {
+    if (!reposCount || !commitsYear || !followersCount || !followersLabel) {
         return;
     }
 
@@ -2629,7 +2630,13 @@ async function fetchGitHubStats() {
         }
         const profile = await profileResponse.json();
         setGitHubStat(reposCount, profile.public_repos || 0);
-        setGitHubStat(followersCount, profile.followers || 0);
+        if (Number.isInteger(dev.info.linkedinFollowersCount) && dev.info.linkedinFollowersCount >= 0) {
+            setGitHubStat(followersCount, (profile.followers || 0) + dev.info.linkedinFollowersCount);
+            followersLabel.textContent = "total followers";
+        } else {
+            setGitHubStat(followersCount, profile.followers || 0);
+            followersLabel.textContent = "followers";
+        }
     } catch (error) {
         console.warn(error);
         reposCount.textContent = "—";
