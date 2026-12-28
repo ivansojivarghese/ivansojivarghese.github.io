@@ -2630,9 +2630,16 @@ async function fetchGitHubStats() {
         }
         const profile = await profileResponse.json();
         setGitHubStat(reposCount, profile.public_repos || 0);
-        if (Number.isInteger(dev.info.linkedinFollowersCount) && dev.info.linkedinFollowersCount >= 0) {
-            setGitHubStat(followersCount, (profile.followers || 0) + dev.info.linkedinFollowersCount);
+        const linkedinFollowersCount = dev.info.linkedinFollowersCount;
+
+        if (Number.isInteger(linkedinFollowersCount) && linkedinFollowersCount >= 0) {
+            setGitHubStat(followersCount, (profile.followers || 0) + linkedinFollowersCount);
             followersLabel.textContent = "total followers";
+        } else if (typeof linkedinFollowersCount === "string" && linkedinFollowersCount.trim()) {
+            followersCount.textContent = linkedinFollowersCount.trim();
+            delete followersCount.dataset.target;
+            followersCount.dataset.animated = "true";
+            followersLabel.textContent = "followers";
         } else {
             setGitHubStat(followersCount, profile.followers || 0);
             followersLabel.textContent = "followers";
