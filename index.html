@@ -186,7 +186,7 @@
                 
                 async function preloadImages(e) { // pre-load heavy images
 
-                    for (var i = 0; i < imageArray.length; i++) {
+                    await Promise.all(imageArray.map(async function(imagePath) {
                         var tempImage = new Image();
                         tempImage.addEventListener("load", trackProgress, true);
 
@@ -195,28 +195,31 @@
                             controller.abort()
                         }, timeout);
 
-                        const result = await fetch(window.location.origin + "/" + imageArray[i], {
-                                                cache: "only-if-cached",
-                                                mode: "same-origin",
-                                                signal: controller.signal
-                                            }).then((response) => {
-                                                tempImage.src = window.location.origin + "/" + imageArray[i];
-                                                clearTimeout(id);
-                                                return true;
-                                            }).catch((error) => {
-                                                if (error.name.match(/TypeError/g)) { // typeerror
-                                                    return false;
-                                                } else if (error.name.match(/AbortError/g)) { // aborterror
-                                                    return null;
-                                                }
-                                            });
+                        var result;
+                        try {
+                            await fetch(window.location.origin + "/" + imagePath, {
+                                cache: "only-if-cached",
+                                mode: "same-origin",
+                                signal: controller.signal
+                            });
+                            tempImage.src = window.location.origin + "/" + imagePath;
+                            result = true;
+                        } catch (error) {
+                            if (error.name.match(/TypeError/g)) { // typeerror
+                                result = false;
+                            } else if (error.name.match(/AbortError/g)) { // aborterror
+                                result = null;
+                            }
+                        } finally {
+                            clearTimeout(id);
+                        }
 
                         if (result === false && !op.b.s && !op.b.fbApp && !op.b.iGApp && !op.b.LnApp) { // check if caching (NOT in safari or other in-app browsers)
                             cacheEnabled = result;
                         } else if (result === null) { // fetch fail (timeout)
                             aborted = true;
                         }
-                    }
+                    }));
                 }
                 
                 function trackProgress() {

@@ -1519,7 +1519,7 @@ function pL() { // site parameters loop
         op.iPef = devicePerformance(op.pSpd, op.sfr, op.pCores);
         op.pSpdL = op.pSpda.length;
         op.pSpda = [];
-    } else if (!op.getPefCon) { // get (live) subsequent frame-rate/CPU usage values every 3 sec.
+    } else if (rL.i && !op.getPefCon) { // get live performance values after the page loads
         op.getPefCon = true;
         setTimeout(function() {
             op.getPefCon = false;

@@ -3,6 +3,7 @@
     font-family: Poppins;
     font-style: normal;
     font-weight: 700;
+    font-display: swap;
     src: local("Poppins"), local("Poppins-Regular"), url("msc/fonts/poppins/Poppins-Regular.woff2") format("woff2");
 }
 
@@ -10,5 +11,6 @@
     font-family: Raleway;
     font-style: normal;
     font-weight: 700;
+    font-display: swap;
     src: local("Raleway"), local("Raleway-Regular"), url("msc/fonts/poppins/Raleway-Regular.woff2") format("woff2");
 }

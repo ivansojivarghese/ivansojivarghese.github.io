@@ -103,6 +103,7 @@ rL = { // page/resource loader
     e6 : false,
     e7 : false,
     e8 : false,
+    pSpdMeasured : false,
     prL : null, // param. loop
     o_c : false, // orientation-change check (during load)
     s : false, // int load status
@@ -177,7 +178,10 @@ function docRead() {
                     }
                 };
 
-                op.getPef();
+                if (!rL.pSpdMeasured) {
+                    rL.pSpdMeasured = true;
+                    op.getPef();
+                }
                 
                 // Warning: the method will be executed forever, ideal for live counters
                 // CODE REFERENCED FROM CARLOS DELGADO @https://ourcodeworld.com/articles/read/1390/how-to-determine-the-screen-refresh-rate-in-hz-of-the-monitor-with-javascript-in-the-browser#disqus_thread
