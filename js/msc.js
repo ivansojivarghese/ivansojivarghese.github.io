@@ -3892,8 +3892,8 @@ window.addEventListener("beforeunload", function(e) { // DUPLICATE TAB detection
     }
 }, false);
 
-window.addEventListener("unload", function(e) { // DUPLICATE TAB detection (LOCAL browsers only, mobile support)
-    if (op.nav.t) {
+window.addEventListener("pagehide", function(e) { // DUPLICATE TAB detection (LOCAL browsers only, mobile support)
+    if (op.nav.t && !e.persisted) {
         windowCount = getCookie("num_windows");
         if (parseInt(windowCount) > 1) {
             windowCount = parseInt(windowCount) - 1;

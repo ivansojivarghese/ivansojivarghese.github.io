@@ -131,16 +131,11 @@ tab_L = setInterval(function() { // send 'pings' at intervals
 }, (op.Ls * 60));
 
 
-window.addEventListener("unload", function() { // tab unload
-    var d = tabList.indexOf(tabID);
-    tabList.splice(d, 1);
-    clearInterval(tab_L);
-    setCookie(tabID, null, -1); // delete
-    setCookie(tabID + "_e", null, -1);
-    setCookie("num_tabs", null, -1);
-});
+window.addEventListener("pagehide", function(event) { // tab unload
+    if (event.persisted) {
+        return;
+    }
 
-window.addEventListener("beforeunload", function() {
     var d = tabList.indexOf(tabID);
     tabList.splice(d, 1);
     clearInterval(tab_L);
