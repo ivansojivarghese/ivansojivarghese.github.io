@@ -34,6 +34,7 @@ var loadTimes = {
 var weatherID = 0;
 
 var utcCommit;
+var githubCommitsPromise = null;
 var cacheTracking = null;
 var updateAvailable = false;
 
@@ -1563,6 +1564,14 @@ function urlBase64ToUint8Array(base64String) {
 var registration = null;
 
 async function periodicSync() { //
+    if (githubCommitsPromise) {
+        await githubCommitsPromise;
+    }
+    if (!utcCommit) {
+        console.warn("Skipping periodic background sync because GitHub commit metadata is unavailable.");
+        return;
+    }
+
     var data, // REFERENCE: https://stackoverflow.com/questions/40887635/access-localstorage-from-service-worker
         trackChanges = function() {
             data = localStorage.getItem('syncUTC');
@@ -3089,24 +3098,51 @@ function numberWithCommas(x) { // REFERENCED FROM: https://stackoverflow.com/que
     return parts.join(".");
 }
 
-function getGhCommits() {
-    if (navigator.onLine) {
-        var request = new XMLHttpRequest();
-        request.open('GET', 'https://api.github.com/repos/ivansojivarghese/ivansojivarghese.github.io/commits?per_page=1', false);
-        request.send(null);
-
-        fetch('https://api.github.com/repos/ivansojivarghese/ivansojivarghese.github.io/commits?per_page=1')
-            .then((response) => response.json())
-            .then((data) => {
-                utcCommit = data[0].commit.author.date;
-            });
-
-        githubCommitsres.online = true;
-
-        return request.getResponseHeader('link').match(/"next".*page=([0-9]+).*"last"/)[1];
-    } else {
+async function getGhCommits() {
+    if (!navigator.onLine) {
         githubCommitsres.online = false;
+        return;
     }
+
+    try {
+        const response = await fetch('https://api.github.com/repos/ivansojivarghese/ivansojivarghese.github.io/commits?per_page=1');
+        if (!response.ok) {
+            throw new Error("GitHub commit metadata could not be loaded");
+        }
+
+        const commits = await response.json();
+        if (!Array.isArray(commits)) {
+            throw new Error("GitHub returned an invalid commit list");
+        }
+
+        const lastPage = (response.headers.get("Link") || "").match(/[?&]page=(\d+)[^>]*>;\s*rel="last"/i);
+        const latestCommit = commits[0];
+        if (latestCommit && (!latestCommit.commit || !latestCommit.commit.author || !latestCommit.commit.author.date)) {
+            throw new Error("GitHub returned invalid latest commit metadata");
+        }
+
+        githubCommitsres.val = lastPage ? Number(lastPage[1]) : commits.length;
+        githubCommitsres.online = true;
+        utcCommit = latestCommit ? latestCommit.commit.author.date : null;
+
+        const commitsElement = document.querySelector('.pwa #g_commits');
+        if (commitsElement) {
+            commitsElement.innerHTML = numberWithCommas(githubCommitsres.val);
+        }
+    } catch (error) {
+        githubCommitsres.online = false;
+        console.warn("GitHub commit metadata unavailable:", error);
+    }
+}
+
+function loadPostLoadData() {
+    setTimeout(function() {
+        githubCommitsPromise = getGhCommits();
+        if (navigator.onLine) {
+            fetchRepos();
+        }
+        fetchPWAInfo();
+    }, 0);
 }
 
 function refetchWeather() {
@@ -3521,9 +3557,9 @@ function pwaRead() {
                 ///////
 
                 clientAPI();
+                getGeolocationInfo();
                 countryAPI("");
                 // countryAPI("216.73.163.219"); // FOR TESTING
-                githubCommitsres.val = getGhCommits();
                 
                 setTimeout(function() {
                     client_L = setInterval(function() {
@@ -3532,11 +3568,6 @@ function pwaRead() {
                             if ((clientAPIres.online && optimalLoadTimes(loadTimes.start, loadTimes.end)) || !navigator.onLine) {
 
                                 console.log("Load 1: " + (loadTimes.end - loadTimes.start) + "ms");
-
-                                // ipAPI(clientAPIres.ipString);
-                                // ipAPI("216.73.163.219"); // FOR TESTING
-
-                                getGeolocationInfo();
 
                                 clearInterval(client_L);
                                 ip_L = setInterval(function() {
@@ -3551,11 +3582,8 @@ function pwaRead() {
                                         }
                                         clearInterval(ip_L);
 
-                                        fetchRepos();
-                                        githubRepos.online = true;
-
                                         weather_L = setInterval(function() {
-                                            if ((weatherAPIres.online && countryAPIres.online && optimalLoadTimes(loadTimes.start, loadTimes.end) && githubRepos.online) || !navigator.onLine) {
+                                            if ((weatherAPIres.online && countryAPIres.online && optimalLoadTimes(loadTimes.start, loadTimes.end)) || !navigator.onLine) {
 
                                                 console.log("Load 3: " + (loadTimes.end - loadTimes.start) + "ms");
 
@@ -3704,7 +3732,6 @@ function pwaRead() {
                                                     const tempIcon = document.querySelector('.pwa .weatherIcon');
                                                     $(tempIcon).load("weather/" + icon + ".html", function() {
                                                         pwa_body.classList.remove("d_n");
-                                                        fetchPWAInfo();
                                                         rL.r_s = false;
                                                         e_Fd(loader, true);
                                                         loader.classList.add("d_n");
@@ -3712,6 +3739,7 @@ function pwaRead() {
                                                         pwa_Load = true;
                                                         e_Fd(pwa_body, false);
                                                         startLoadPWA();
+                                                        loadPostLoadData();
                                                         clearInterval(pwa_Ld);
                                                     });
                                                 } else {
@@ -3727,7 +3755,6 @@ function pwaRead() {
                                                     tempIcon.classList.add("d_n");
 
                                                     pwa_body.classList.remove("d_n");
-                                                    fetchPWAInfo();
                                                     rL.r_s = false;
                                                     e_Fd(loader, true);
                                                     loader.classList.add("d_n");
@@ -3735,6 +3762,7 @@ function pwaRead() {
                                                     pwa_Load = true;
                                                     e_Fd(pwa_body, false);
                                                     startLoadPWA();
+                                                    loadPostLoadData();
                                                     clearInterval(pwa_Ld);
                                                 }
 
