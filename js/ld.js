@@ -264,31 +264,10 @@ function docRead() {
                                 rL.i_s = false;
 
                                 rL.dt.classList.add("d_n"); // hide loading dot
-
-                                setTimeout(function() {
-                                    /*
-                                    if (op.c.a) {
-                                        e_Fd(rL.t, false); // standby loading rings
-                                    }*/
-                                    e_Fd(rL.r, false);
-                                }, op.t); // same duration as .trs transition duration property
-                                setTimeout(function() { // run loading animation
-                                    // rL.g.classList.add("z_O"); 
-                                    /*
-                                    if (op.c.a) {
-                                        rL.t.classList.add("template");
-                                    }*/
-                                    setTimeout(function() { // hide the logo and show the rings
-                                        /*
-                                        if (op.c.a) {
-                                            rL.t.classList.add("z_O");
-                                        }*/
-                                        load_js_e(); // load js (indiv.)
-                                        // load_css_e(); // load css styles to 'head' (indiv.)
-                                        loadUp();  // trigger ALL PROMISES (fetching of resources)
-                                        rL.e = true; // execute following code block once only
-                                    }, op.t); 
-                                }, 800); // total loading duration to be min. 1.2sec
+                                e_Fd(rL.r, false);
+                                load_js_e(); // load js (indiv.)
+                                loadUp();  // trigger ALL PROMISES (fetching of resources)
+                                rL.e = true; // execute following code block once only
 
                             } else if ((op.ne.w && op.ne.s) || (!op.ne.w && op.ne.s && op.ne.off)) { // if slow network (or fast network after offline)
 
@@ -693,26 +672,14 @@ function docRead() {
                             rL.dt.classList.add("aniM-f"); // hide load dot
                             e_Fd(rL.n, true);
                             e_Fd(rL.x, true);
-                            setTimeout(function() { // show loading ring
-                                e_Fd(rL.r, false);
-                                load_js_e(); // load js (indiv.)
-                                loadUp();  // trigger ALL PROMISES (fetching of resources)
-                                rL.e = true; // execute following code block once only
-                                rL.s = true;
-                                clearInterval(_Ld); // stop ready-check loop
-                                countdownTimerSec((op.Ld.t / 1000), op.ne.t3, null, timeout3); // start timeout 2 timer
-                            }, op.t); // same duration as .trs transition duration property
-                            
-                            /*
-                            setTimeout(function() { // run loading animation
-                                setTimeout(function() { // hide the logo and show the rings
-                                    load_js_e(); // load js (indiv.)
-                                    // load_css_e(); // load css styles to 'head' (indiv.)
-                                    loadUp();  // trigger ALL PROMISES (fetching of resources)
-                                    rL.e = true; // execute following code block once only
-                                }, op.t); 
-                            }, 800); // total loading duration to be min. 1.2sec
-                            */
+                            e_Fd(rL.r, false);
+                            load_js_e(); // load js (indiv.)
+                            loadUp();  // trigger ALL PROMISES (fetching of resources)
+                            rL.e = true; // execute following code block once only
+                            rL.s = true;
+                            clearInterval(_Ld); // stop ready-check loop
+                            countdownTimerSec((op.Ld.t / 1000), op.ne.t3, null, timeout3); // start timeout 2 timer
+                            load_e(); // finish immediately instead of waiting for the next ring iteration
 
                             // (rdS(Rd) && !rL.e3 && !op.ne.w && loadS_res(res_ar)
 
@@ -1065,7 +1032,6 @@ function load_e() { // end the loading sequence
                 rL.i_s = false;
                 rL.r_s = false;
 
-                rL.d.style.animationName = "loadR_end"; // set ending animation detail
                 load_css_e(); // load css styles to 'head' (indiv.)
                 setTimeout(function() {
                     if (op.c.e || (op.ne.t0_5s || (!op.c.e && op.Ld.dom <= op.Ld.t))) {
@@ -1298,15 +1264,15 @@ function load_e() { // end the loading sequence
                                     var u = dev.uH.getBoundingClientRect();
                                     uHeight = Math.round(u.height);
                                 }
-                            }, 10);
+                            }, 0);
                         }
 
                         // load_js_eN(); // load js, after page load
                         load_jscss_N(); // load js/css (common), after page load
 
                         rL.i = true; // page fully loaded
-                    }, op.t); // give time for opacity .trs to completely hide element
-                }, op.te - op.t);
+                    }, 0);
+                }, 0);
                 rL.p.removeEventListener("animationiteration", load_e); // remove listening event from primary loading ring
 
             } else if (!op.ne.x4 && (!getCookie("testCookie") || vw.mB_L || vw.z_S || op.zoomDefault)) {
