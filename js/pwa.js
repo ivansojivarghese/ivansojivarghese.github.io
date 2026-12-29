@@ -2174,34 +2174,6 @@ async function fetchPWAInfo() {
         });
     }
 
-    // dark mode
-
-    var hamAuto = document.querySelector('.pwa .about .ham_auto');
-
-    if (!getCookie("darkMode")) { // if no manual control from user
-        hamAuto.children[0].innerHTML = "system";
-        e_Fd(hamAuto, false);
-        if (op.darkMode) { // if dark mode
-            toggleColorMode(null, true); // start-up with preset color theme
-        } else {
-            // autoDarkMode(); // EXPERIMENTAL: Check device ambient light to activate dark mode
-        }
-    } else {
-        // e_Fd(hamAuto, true);
-        if (getCookie("darkMode") === "true") { // manual: dark mode
-            op.darkMode = true;
-            toggleColorMode(null, true); 
-        } else if (getCookie("darkMode") === "false") { // manual: light mode
-            op.darkMode = false;
-        }
-    }
-
-    if (localStorage.getItem('systemColor') === '0') {
-        e_Fd(hamAuto, true);
-    } else if (localStorage.getItem('systemColor') === '1') {
-        e_Fd(hamAuto, false);
-    }
-
     // home
     /*
     if (r.o === "portrait" && window.innerWidth < 490) {
@@ -3543,6 +3515,29 @@ function pwaRead() {
                 deleteAllCookies();
             
                 e_Fd(loader, false);
+
+                // Apply the saved/system theme before the page is revealed.
+                const hamAuto = document.querySelector('.pwa .about .ham_auto');
+                const darkModeCookie = getCookie("darkMode");
+                if (darkModeCookie === "true") {
+                    op.darkMode = true;
+                } else if (darkModeCookie === "false") {
+                    op.darkMode = false;
+                }
+
+                if (!darkModeCookie) {
+                    hamAuto.children[0].innerHTML = "system";
+                    e_Fd(hamAuto, false);
+                }
+                if (op.darkMode) {
+                    toggleColorMode(null, true);
+                }
+
+                if (localStorage.getItem('systemColor') === '0') {
+                    e_Fd(hamAuto, true);
+                } else if (localStorage.getItem('systemColor') === '1') {
+                    e_Fd(hamAuto, false);
+                }
 
                 var primarySegment = Number(localStorage.getItem('primarySegment'));
                 if (primarySegment) {
