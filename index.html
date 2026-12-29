@@ -2496,9 +2496,6 @@
                 pwaScrollTimeoutCheck = false;
 
             var scrollBarPosArr = [0, 0, 0, 0, 0];
-
-            var startPos = 0,
-                endPos = 0;
             /*
             var pos = {
                 cE : null,
@@ -2526,12 +2523,26 @@
                 }
             }, 1000); // check every sec.
             
-            $(".scrollBarFunction").scroll(function() {
+            $(".scrollBarFunction").scroll(function(event) {
                 var parent = document.querySelector(".scrollBarFunction.z-Kk .scrollBarContainer") || document.querySelector(".scrollBarFunction.z-I .scrollBarContainer") || document.querySelector('.pwa .scrollBarFunction.z-I .scrollBarContainer'),
                     parentParentTop = Number(window.getComputedStyle(document.querySelector(".pwa .scrollBarFunction")).getPropertyValue("padding-top").slice(0, -2)),
                     parentTop = parent.getBoundingClientRect().top;
                 
                 scrollBarPos = Math.abs(parentTop - parentParentTop); // get scroll dis.
+                if (op.pwa.s && event.currentTarget.matches(".pwa .sections")) {
+                    var currentScrollTop = event.currentTarget.scrollTop,
+                        scrollDelta = currentScrollTop - lastNavbarScrollTop;
+
+                    if (currentScrollTop <= 0 || scrollDelta < -2) {
+                        navbar.classList.remove("hide");
+                        navbarHide = false;
+                    } else if (!window.matchMedia('(orientation: landscape)').matches && scrollDelta > 2) {
+                        navbar.classList.add("hide");
+                        navbarHide = true;
+                    }
+
+                    lastNavbarScrollTop = currentScrollTop;
+                }
                 pos.cE = true; // scrolling (extended) : true
                 if (!pos.sBc) {
                     e_Fd(pos.sB, false);
@@ -2544,8 +2555,6 @@
                         e_Fd(pos.sB, false);
                         pwaScrollTimeout = setTimeout(function() {
                             if (!pos.cE && !pwaScrollTimeoutCheck) {
-                                endPos = scrollBarPos;
-                                startPos = scrollBarPos;
                                 pwaScrollTimeoutCheck = true;
                                 setTimeout(function() {
                                     pwaScrollTimeoutCheck = false;
@@ -2553,7 +2562,6 @@
                                 e_Fd(pos.sB, true);
                                 // scrolling = false;
                             } else {
-                                endPos = scrollBarPos;
                                 clearTimeout(pwaScrollTimeout);
                             }
                         }, dev.i);
@@ -2566,7 +2574,7 @@
                 parentBottom = null;
 
             var navbarHide = false,
-                navbarHideMod = false;
+                lastNavbarScrollTop = 0;
 
             var oldMotionType = "";
             var fab2Check = false;
@@ -2580,24 +2588,24 @@
                     // var parentParent = document.querySelector(".scrollBarFunction.z-Kk") || document.querySelector(".scrollBarFunction.z-I") || document.querySelector('.pwa .scrollBarFunction.z-I');
                     var parent = document.querySelector(".scrollBarFunction.z-Kk .scrollBarContainer") || document.querySelector(".scrollBarFunction.z-I .scrollBarContainer") || document.querySelector('.pwa .scrollBarFunction.z-I .scrollBarContainer');
 
-                    if (parent !== null) {
-                        var parentHeight = parent.getBoundingClientRect().height,
-                            // parentBottom = Number(window.getComputedStyle(parent).getPropertyValue("padding-bottom").slice(0, -2)),
-                            // parentTop = (parentTop !== undefined) ? parent.getBoundingClientRect().top : parentTop,
-                            parentTotal = 0,
-                            scrollTr = 0;
-
-                        parentBottom = (parentTop === null || parentTop === 0) ? Number(window.getComputedStyle(parent).getPropertyValue("padding-bottom").slice(0, -2)) : parentBottom;
-                        parentTop = (parentTop === null || parentTop === 0) ? parent.getBoundingClientRect().top : parentTop;
-                        
-                    } else if (!op.pwa.s || (op.pwa.s && typeof pwa_Load !== 'undefined' && pwa_Load)) {
-                        clearInterval(normalScrollLoop);
+                    if (parent === null) {
+                        if (!op.pwa.s) {
+                            clearInterval(normalScrollLoop);
+                        }
+                        return;
                     }
+
+                    var parentHeight = parent.getBoundingClientRect().height,
+                        // parentBottom = Number(window.getComputedStyle(parent).getPropertyValue("padding-bottom").slice(0, -2)),
+                        // parentTop = (parentTop !== undefined) ? parent.getBoundingClientRect().top : parentTop,
+                        parentTotal = 0,
+                        scrollTr = 0;
+
+                    parentBottom = (parentTop === null || parentTop === 0) ? Number(window.getComputedStyle(parent).getPropertyValue("padding-bottom").slice(0, -2)) : parentBottom;
+                    parentTop = (parentTop === null || parentTop === 0) ? parent.getBoundingClientRect().top : parentTop;
 
                     // parentHeight = parentHeight + Number(window.getComputedStyle(parentParent).getPropertyValue("padding-top").slice(0, -2));
                     parentTotal = parentHeight + parentTop + parentBottom;
-
-                    var scrollDis = Math.abs(endPos - startPos);
 
                     if (typeof pos !== 'undefined') {
                         if (pos.sB) {
@@ -2618,10 +2626,9 @@
 
                                 // console.log(scrollBarPosArr);
 
-                                // console.log(scrollDis + ", " + endPos + ", " + startPos);
-
                                 if (scrollBarPosArr.every(item => item === 0)) {
                                     navbar.classList.remove("hide");
+                                    navbarHide = false;
                                     if ((activeTab === "about" || (activeTab === "home" && fab2Check)) && 'share' in navigator) {
                                         // fab.classList.add("share_w_img");
                                         fab.classList.remove("hide");
@@ -2650,17 +2657,19 @@
                                     }
                                 } else if (scrollBarPosArr.every(item => Math.round(item) === (window.innerHeight - (op.fN * 4))) && !window.matchMedia('(orientation: landscape)').matches) {
                                     navbar.classList.add("hide");
+                                    navbarHide = true;
                                     fab.classList.add("hide");
                                     if (fab2Check) {
                                         fab2.classList.add("hide");
                                         fab2.removeEventListener("click", fab2Action);
                                     }
                                 } else {
-                                    if (navbarHide && scrollDis > 100 && scrollTr < scrollBarPosArr[0] && scrollBarPosArr[1] <= scrollBarPosArr[0] && scrollBarPosArr[2] <= scrollBarPosArr[1] && scrollBarPosArr[3] <= scrollBarPosArr[2] && scrollBarPosArr[4] <= scrollBarPosArr[3] && scrollTr <= scrollBarPosArr[4]) {
+                                    if (navbarHide && scrollTr < scrollBarPosArr[0] && scrollBarPosArr[1] <= scrollBarPosArr[0] && scrollBarPosArr[2] <= scrollBarPosArr[1] && scrollBarPosArr[3] <= scrollBarPosArr[2] && scrollBarPosArr[4] <= scrollBarPosArr[3] && scrollTr <= scrollBarPosArr[4]) {
                                         
                                         // console.log("show");
 
                                         navbar.classList.remove("hide");
+                                        navbarHide = false;
                                         if ((activeTab === "about" || (activeTab === "home" && fab2Check)) && 'share' in navigator) {
                                             // fab.classList.add("share_w_img");
                                             fab.classList.remove("hide");
@@ -2687,29 +2696,16 @@
                                                 fab2.addEventListener("click", fab2Action);
                                             }
                                         }
-                                        if (!navbarHideMod) {
-                                            navbarHideMod = true;
-                                            setTimeout(function() {
-                                                navbarHide = false;
-                                                navbarHideMod = false;
-                                            }, dev.i);
-                                        }
-                                    } else if (!navbarHide && (!window.matchMedia('(orientation: landscape)').matches) && scrollDis > 100 && scrollTr > scrollBarPosArr[0] && scrollBarPosArr[1] >= scrollBarPosArr[0] && scrollBarPosArr[2] >= scrollBarPosArr[1] && scrollBarPosArr[3] >= scrollBarPosArr[2] && scrollBarPosArr[4] >= scrollBarPosArr[3] && scrollTr >= scrollBarPosArr[4]) { // hide navbar
+                                    } else if (!navbarHide && (!window.matchMedia('(orientation: landscape)').matches) && scrollTr > scrollBarPosArr[0] && scrollBarPosArr[1] >= scrollBarPosArr[0] && scrollBarPosArr[2] >= scrollBarPosArr[1] && scrollBarPosArr[3] >= scrollBarPosArr[2] && scrollBarPosArr[4] >= scrollBarPosArr[3] && scrollTr >= scrollBarPosArr[4]) { // hide navbar
                                         
                                         // console.log("hide");
                                         
                                         navbar.classList.add("hide");
+                                        navbarHide = true;
                                         fab.classList.add("hide");
                                         if (fab2Check) {
                                             fab2.classList.add("hide");
                                             fab2.removeEventListener("click", fab2Action);
-                                        }
-                                        if (!navbarHideMod) {
-                                            navbarHideMod = true;
-                                            setTimeout(function() {
-                                                navbarHide = true;
-                                                navbarHideMod = false;
-                                            }, dev.i);
                                         }
                                     } 
                                 }
