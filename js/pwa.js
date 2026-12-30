@@ -1835,7 +1835,7 @@ function showVolunteerExp() {
         expDiv.classList.add('work-exp');
 
         const title = document.createElement('p');
-        title.className = 'paragraph_single';
+        title.className = 'paragraph_single volunteer-title';
         title.textContent = exp.title;
 
         const organization = document.createElement('p');

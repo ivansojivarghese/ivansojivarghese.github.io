@@ -570,6 +570,10 @@ h3.downsize {
     font-weight: bold;
 }
 
+#volunteerExp .volunteer-title {
+    font-weight: bold;
+}
+
 .pwa .publicationsContainer {
     margin-top: 2rem;
 }
