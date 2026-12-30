@@ -574,6 +574,10 @@ h3.downsize {
     font-weight: bold;
 }
 
+#volunteerExp .volunteer-description {
+    margin-top: 2rem;
+}
+
 .pwa .publicationsContainer {
     margin-top: 2rem;
 }

@@ -1854,7 +1854,7 @@ function showVolunteerExp() {
         field.appendChild(fieldPill);
 
         const description = document.createElement('p');
-        description.className = 'paragraph_single mini';
+        description.className = 'paragraph_single mini volunteer-description';
         description.textContent = exp.description;
 
         expDiv.append(title, organization, year, field, description);
