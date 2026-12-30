@@ -129,24 +129,21 @@ var wH = window.outerHeight, // height
                 {
                     title: "Student Ambassador",
                     organization: "NTU College of Computing and Data Science (CCDS)",
-                    organizationLink: "https://www.linkedin.com/school/103162752/",
-                    duration: "Aug 2025 - May 2026 · 10 mos",
+                    year: "2025 - 2026",
                     field: "Science and Technology",
                     description: "Planned and executed technical outreach events, including hackathons, workshops, and info sessions, for prospective students. Engaged audiences through coding demos, tech talks, and content creation. Applied programming, public speaking, and digital media production skills while collaborating with industry partners on student-facing initiatives."
                 },
                 {
                     title: "Peer Mentor",
                     organization: "Innovation Lab @ NTU CCDS",
-                    organizationLink: "https://www.linkedin.com/company/105591477/",
-                    duration: "Sep 2025 - May 2026 · 9 mos",
+                    year: "2025 - 2026",
                     field: "Science and Technology",
                     description: "As part of the Catalyst@iLab mentorship program, supported aspiring innovators through knowledge-sharing, guided discussions, and 1:1 mentorship. Participated in bi-monthly seminar sessions and ongoing community engagement to help mentees grow in their personal and professional journeys."
                 },
                 {
                     title: "Global Education and Mobility (GEM) Club Member",
                     organization: "Nanyang Technological University Singapore",
-                    organizationLink: "https://www.linkedin.com/school/165091/",
-                    duration: "Aug 2023 - Nov 2023 · 4 mos",
+                    year: "2023",
                     field: "Social Services",
                     description: "The GEM Club is a student initiative that aims to provide positive experiences for incoming exchange students.",
                     highlights: [
@@ -157,8 +154,7 @@ var wH = window.outerHeight, // height
                 {
                     title: "Catholic Students' Apostolate (CSA) Hospitality Ministry",
                     organization: "Nanyang Technological University Singapore",
-                    organizationLink: "https://www.linkedin.com/school/165091/",
-                    duration: "Sep 2023 - Nov 2023 · 3 mos",
+                    year: "2023",
                     field: "Social Services",
                     description: "The CSA is a Catholic community in NTU with a heart for Christ and its people. The hospitality ministry welcomes parishioners and visitors.",
                     highlights: [
@@ -169,8 +165,7 @@ var wH = window.outerHeight, // height
                 {
                     title: "Logistics Assistant",
                     organization: "Singapore Red Cross Youth",
-                    organizationLink: "https://www.linkedin.com/company/96967680/",
-                    duration: "Oct 2023 · 1 mo",
+                    year: "2023",
                     field: "Health",
                     description: "Supported the Red Cross Youth NTU blood donation programme, a bi-annual initiative among the university's humanitarian efforts.",
                     highlights: [
