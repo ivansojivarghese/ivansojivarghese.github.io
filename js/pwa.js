@@ -1862,19 +1862,6 @@ function showVolunteerExp() {
 
         expDiv.append(title, organization, duration, field, description);
 
-        if (exp.highlights) {
-            const highlights = document.createElement('ul');
-            highlights.className = 'paragraph volunteer-highlights';
-
-            for (const highlight of exp.highlights) {
-                const item = document.createElement('li');
-                item.textContent = highlight;
-                highlights.appendChild(item);
-            }
-
-            expDiv.appendChild(highlights);
-        }
-
         volunteerExp.appendChild(expDiv);
     }
 }
