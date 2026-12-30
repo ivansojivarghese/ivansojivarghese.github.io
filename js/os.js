@@ -989,6 +989,11 @@ function isTouchSupported() {
 }
 
 function applyManifest() {
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", applyManifest, { once: true });
+        return;
+    }
+
     var cfg = document.getElementById("msConfig"), // browser config.
         tCol = document.getElementById("msTcol"), // broswer tile col.
         tImg = document.getElementById("msTimg"), // browser tile img.

@@ -3817,11 +3817,6 @@ function pwaRead() {
                 
                 if (!loadTimes.slow) {
                     // normal_body.classList.add("d_n");
-                    // document.title = "Ivan Soji Varghese";
-                    
-                    $(sections).scroll(function() {
-                        document.title = "Ivan Soji Varghese"; // default the title
-                    });
 
                     rL.i = true; // end load
                     rL.s = true;
