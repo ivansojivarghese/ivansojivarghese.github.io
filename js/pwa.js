@@ -3263,6 +3263,11 @@ function refetchWeather() {
 
                 const tempIcon = document.querySelector('.pwa .weatherIcon');
                 $(tempIcon).load("weather/" + icon + ".html", function() {
+                    const iconContainer = tempIcon.querySelector('.icon-container');
+                    if (op.darkMode && iconContainer) {
+                        iconContainer.style.borderRadius = "0.5rem";
+                    }
+
                     var windS = (tempUnit(ipAPIres.country.iso_code) === "metric") ? (weatherAPIres.wind.speed * 3.6) : weatherAPIres.wind.speed,
                         windSUnit = (tempUnit(ipAPIres.country.iso_code) === "metric") ? " km/h" : " miles/h";
 
@@ -3726,6 +3731,11 @@ function pwaRead() {
                                                 if (navigator.onLine) {
                                                     const tempIcon = document.querySelector('.pwa .weatherIcon');
                                                     $(tempIcon).load("weather/" + icon + ".html", function() {
+                                                        const iconContainer = tempIcon.querySelector('.icon-container');
+                                                        if (op.darkMode && iconContainer) {
+                                                            iconContainer.style.borderRadius = "0.5rem";
+                                                        }
+
                                                         pwa_body.classList.remove("d_n");
                                                         rL.r_s = false;
                                                         e_Fd(loader, true);
