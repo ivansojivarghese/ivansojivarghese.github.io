@@ -1834,33 +1834,27 @@ function showVolunteerExp() {
         const expDiv = document.createElement('div');
         expDiv.classList.add('work-exp');
 
-        const title = document.createElement('h5');
+        const title = document.createElement('p');
         title.className = 'paragraph_single';
         title.textContent = exp.title;
 
         const organization = document.createElement('p');
-        organization.className = 'paragraph_single';
-        const organizationLink = document.createElement('a');
-        organizationLink.className = 'trs';
-        organizationLink.href = exp.organizationLink;
-        organizationLink.target = '_blank';
-        organizationLink.rel = 'noopener noreferrer';
-        organizationLink.textContent = exp.organization;
-        organization.appendChild(organizationLink);
+        organization.className = 'paragraph_single mini';
+        organization.textContent = exp.organization;
 
-        const duration = document.createElement('p');
-        duration.className = 'paragraph_single mini';
-        duration.textContent = exp.duration;
+        const year = document.createElement('p');
+        year.className = 'paragraph_single mini';
+        year.textContent = exp.year;
 
         const field = document.createElement('p');
         field.className = 'paragraph_single mini';
         field.textContent = exp.field;
 
         const description = document.createElement('p');
-        description.className = 'paragraph';
+        description.className = 'paragraph_single mini';
         description.textContent = exp.description;
 
-        expDiv.append(title, organization, duration, field, description);
+        expDiv.append(title, organization, year, field, description);
 
         volunteerExp.appendChild(expDiv);
     }
