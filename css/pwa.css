@@ -599,8 +599,14 @@ h3.downsize {
     color: #FFF !important;
 }
 
+#contact_info p {
+    display: grid;
+    grid-template-columns: clamp(7rem, 32vw, 12.5rem) minmax(0, 1fr);
+    align-items: baseline;
+}
+
 #contact_info span:first-child {
-    margin-right: 5rem;
+    margin-right: 0;
 }
 
 #edu_title {
