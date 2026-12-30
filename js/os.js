@@ -982,7 +982,7 @@ function isTouchSupported() {
     var msTouchEnabled = window.navigator.msMaxTouchPoints;
     var generalTouchEnabled = "ontouchstart" in document.createElement("div");
 
-    if ((msTouchEnabled || generalTouchEnabled || developer) && (op.sys === "iOS" || op.sys === "Android")) {
+    if ((msTouchEnabled || generalTouchEnabled || (typeof developer !== "undefined" && developer)) && (op.sys === "iOS" || op.sys === "Android")) {
         return true;
     }
     return false;
