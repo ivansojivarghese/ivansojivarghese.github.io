@@ -599,7 +599,7 @@ h3.downsize {
     color: #FFF !important;
 }
 
-#contact_info span {
+#contact_info span:first-child {
     margin-right: 5rem;
 }
 

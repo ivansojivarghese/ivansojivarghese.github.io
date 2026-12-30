@@ -51,6 +51,7 @@ var wH = window.outerHeight, // height
             linkedinFollowersCount: "1K+", // Manually displayed follower count; use null for GitHub count.
             headline: "software, ai & ml engineering", // profile headline
             headline_Secondary: "app dev @ ibm", // profile headline secondary
+            location: "Singapore · Asia · Earth · Milky Way · Universe",
             openToWork: false, // open to work status
             work: ["i think", "we can", "do better.", "let's do this,", "cheers! :)"], // labels for typing effect
             // desc1: "I'm a graduate with a Bachelor of Engineering (Honours) in Computer Science from <strong>Nanyang Technological University</strong>, with a strong interest in Artificial Intelligence.",

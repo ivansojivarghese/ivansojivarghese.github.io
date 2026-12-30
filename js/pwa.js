@@ -1862,6 +1862,7 @@ function showDescriptions() {
     const desc1 = document.querySelector("#desc1");
     const desc2 = document.querySelector("#desc2");
     const desc3 = document.querySelector("#desc3");
+    const locationValue = document.querySelector("#location_value");
 
     role_title.innerHTML = dev.info.headline;
     edu_title.innerHTML = dev.info.headline_Secondary;
@@ -1869,6 +1870,7 @@ function showDescriptions() {
     desc1.innerHTML = dev.info.desc1;
     desc2.innerHTML = dev.info.desc2;
     desc3.innerHTML = dev.info.desc3;
+    locationValue.textContent = dev.info.location;
 }
 
 async function fetchPWAInfo() {
