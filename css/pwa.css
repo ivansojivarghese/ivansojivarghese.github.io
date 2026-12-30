@@ -910,6 +910,10 @@ h3.downsize {
     margin: 0;
 }
 
+p.line-height {
+    line-height: 1.5em;
+}
+
 .pwa .navbar {
     position: fixed;
     bottom: 0;
