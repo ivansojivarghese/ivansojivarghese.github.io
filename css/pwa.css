@@ -611,6 +611,7 @@ h3.downsize {
     display: grid;
     grid-template-columns: clamp(7rem, 32vw, 12.5rem) minmax(0, 1fr);
     align-items: baseline;
+    line-height: 1.5em;
 }
 
 #contact_info span:first-child {
@@ -1654,6 +1655,18 @@ a.no_inline {
 @media screen and (max-width: 500px) and (max-height: calc(100vw)) {
     .pwa .about .paragraph.size {
         margin-left: 0 !important;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    #contact_info p {
+        grid-template-columns: 8rem minmax(0, 1fr);
+        column-gap: 0.5rem;
+    }
+
+    #contact_info p > :last-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
     }
 }
 
