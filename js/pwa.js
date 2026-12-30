@@ -2304,7 +2304,7 @@ async function fetchPWAInfo() {
     // aboutS2.innerHTML = dev.info.work[1];
     aboutS2.innerHTML = "creator";
     // aboutS2_1.innerHTML = dev.info.work[2];
-    aboutS3.textContent = dev.info.location;
+    aboutS3.textContent = dev.info.location.split(" · ")[0];
     aboutS4.innerHTML = new Date().getFullYear() - 2018;
 }
 
