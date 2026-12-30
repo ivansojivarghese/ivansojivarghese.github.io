@@ -1847,8 +1847,11 @@ function showVolunteerExp() {
         year.textContent = exp.year;
 
         const field = document.createElement('p');
-        field.className = 'paragraph_single mini';
-        field.textContent = exp.field;
+        field.className = 'paragraph_single inline';
+        const fieldPill = document.createElement('span');
+        fieldPill.className = 'tile expertise_tile';
+        fieldPill.textContent = exp.field;
+        field.appendChild(fieldPill);
 
         const description = document.createElement('p');
         description.className = 'paragraph_single mini';
