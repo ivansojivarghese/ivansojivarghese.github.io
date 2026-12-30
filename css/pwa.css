@@ -599,6 +599,10 @@ h3.downsize {
     color: #FFF !important;
 }
 
+#contact_info span {
+    margin-right: 5rem;
+}
+
 #edu_title {
     margin-bottom: 2rem;
 }
