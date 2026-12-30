@@ -1870,7 +1870,10 @@ function showDescriptions() {
     desc1.innerHTML = dev.info.desc1;
     desc2.innerHTML = dev.info.desc2;
     desc3.innerHTML = dev.info.desc3;
+    const locationName = dev.info.location.split(" · ")[0];
     locationValue.textContent = dev.info.location;
+    locationValue.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(locationName)}`;
+    locationValue.setAttribute("aria-label", `View ${locationName} on Google Maps`);
 }
 
 async function fetchPWAInfo() {
@@ -2301,7 +2304,7 @@ async function fetchPWAInfo() {
     // aboutS2.innerHTML = dev.info.work[1];
     aboutS2.innerHTML = "creator";
     // aboutS2_1.innerHTML = dev.info.work[2];
-    aboutS3.innerHTML = gps.city.toLowerCase();
+    aboutS3.textContent = dev.info.location;
     aboutS4.innerHTML = new Date().getFullYear() - 2018;
 }
 
