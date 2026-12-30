@@ -125,6 +125,60 @@ var wH = window.outerHeight, // height
                     degree: "Bachelor of Engineering (Honours) in Computer Science", // degree obtained
                 }
             ],
+            volunteerExp: [
+                {
+                    title: "Student Ambassador",
+                    organization: "NTU College of Computing and Data Science (CCDS)",
+                    organizationLink: "https://www.linkedin.com/school/103162752/",
+                    duration: "Aug 2025 - May 2026 · 10 mos",
+                    field: "Science and Technology",
+                    description: "Planned and executed technical outreach events, including hackathons, workshops, and info sessions, for prospective students. Engaged audiences through coding demos, tech talks, and content creation. Applied programming, public speaking, and digital media production skills while collaborating with industry partners on student-facing initiatives."
+                },
+                {
+                    title: "Peer Mentor",
+                    organization: "Innovation Lab @ NTU CCDS",
+                    organizationLink: "https://www.linkedin.com/company/105591477/",
+                    duration: "Sep 2025 - May 2026 · 9 mos",
+                    field: "Science and Technology",
+                    description: "As part of the Catalyst@iLab mentorship program, supported aspiring innovators through knowledge-sharing, guided discussions, and 1:1 mentorship. Participated in bi-monthly seminar sessions and ongoing community engagement to help mentees grow in their personal and professional journeys."
+                },
+                {
+                    title: "Global Education and Mobility (GEM) Club Member",
+                    organization: "Nanyang Technological University Singapore",
+                    organizationLink: "https://www.linkedin.com/school/165091/",
+                    duration: "Aug 2023 - Nov 2023 · 4 mos",
+                    field: "Social Services",
+                    description: "The GEM Club is a student initiative that aims to provide positive experiences for incoming exchange students.",
+                    highlights: [
+                        "Served as a guide for the 2023 campus tour, answering questions and engaging in discussions with exchange students.",
+                        "Supported an exchange student through the Buddy Programme, providing contextual support and helping address personal concerns."
+                    ]
+                },
+                {
+                    title: "Catholic Students' Apostolate (CSA) Hospitality Ministry",
+                    organization: "Nanyang Technological University Singapore",
+                    organizationLink: "https://www.linkedin.com/school/165091/",
+                    duration: "Sep 2023 - Nov 2023 · 3 mos",
+                    field: "Social Services",
+                    description: "The CSA is a Catholic community in NTU with a heart for Christ and its people. The hospitality ministry welcomes parishioners and visitors.",
+                    highlights: [
+                        "Welcomed and befriended existing members at weekly campus Mass, and escorted potential members to seats.",
+                        "Prepared and served welfare packages with snacks and well wishes during finals week."
+                    ]
+                },
+                {
+                    title: "Logistics Assistant",
+                    organization: "Singapore Red Cross Youth",
+                    organizationLink: "https://www.linkedin.com/company/96967680/",
+                    duration: "Oct 2023 · 1 mo",
+                    field: "Health",
+                    description: "Supported the Red Cross Youth NTU blood donation programme, a bi-annual initiative among the university's humanitarian efforts.",
+                    highlights: [
+                        "Conducted pre-screening questionnaires while helping ensure donors' safety and well-being.",
+                        "Prepared forms and provided refreshments to donors, volunteers, and staff."
+                    ]
+                }
+            ],
             publications: [
                 {
                     title: "Gradient estimation over discrete branches in machine learning libraries",

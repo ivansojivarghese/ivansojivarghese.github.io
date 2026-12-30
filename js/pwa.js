@@ -1827,6 +1827,58 @@ function showEduExp() {
     }
 }
 
+function showVolunteerExp() {
+    const volunteerExp = document.querySelector('#volunteerExp');
+
+    for (const exp of dev.info.volunteerExp) {
+        const expDiv = document.createElement('div');
+        expDiv.classList.add('work-exp');
+
+        const title = document.createElement('h5');
+        title.className = 'paragraph_single';
+        title.textContent = exp.title;
+
+        const organization = document.createElement('p');
+        organization.className = 'paragraph_single';
+        const organizationLink = document.createElement('a');
+        organizationLink.className = 'trs';
+        organizationLink.href = exp.organizationLink;
+        organizationLink.target = '_blank';
+        organizationLink.rel = 'noopener noreferrer';
+        organizationLink.textContent = exp.organization;
+        organization.appendChild(organizationLink);
+
+        const duration = document.createElement('p');
+        duration.className = 'paragraph_single mini';
+        duration.textContent = exp.duration;
+
+        const field = document.createElement('p');
+        field.className = 'paragraph_single mini';
+        field.textContent = exp.field;
+
+        const description = document.createElement('p');
+        description.className = 'paragraph';
+        description.textContent = exp.description;
+
+        expDiv.append(title, organization, duration, field, description);
+
+        if (exp.highlights) {
+            const highlights = document.createElement('ul');
+            highlights.className = 'paragraph volunteer-highlights';
+
+            for (const highlight of exp.highlights) {
+                const item = document.createElement('li');
+                item.textContent = highlight;
+                highlights.appendChild(item);
+            }
+
+            expDiv.appendChild(highlights);
+        }
+
+        volunteerExp.appendChild(expDiv);
+    }
+}
+
 function showPublications() {
     const publicationsContainer = document.querySelector('.pwa .publicationsContainer');
 
@@ -1915,6 +1967,10 @@ async function fetchPWAInfo() {
     // education
 
     showEduExp();
+
+    // volunteering
+
+    showVolunteerExp();
 
     // publications
 
