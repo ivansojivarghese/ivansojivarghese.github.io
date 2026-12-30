@@ -3081,6 +3081,14 @@
                     const data = await response.json();
 
                     if (!response.ok) {
+                        if (data.code === "spotify_reauthorization_required") {
+                            container.removeAttribute("href");
+                            title.textContent = "Spotify: offline";
+                            artist.textContent = "";
+                            container.classList.remove("d_n");
+                            return;
+                        }
+
                         throw new Error(data.error || "Spotify request failed");
                     }
 
