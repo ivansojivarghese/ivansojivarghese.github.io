@@ -199,12 +199,12 @@ var wH = window.outerHeight, // height
             ],
             featuredProjects: [ // Project cards to display in #featuredContainer
                 {
-                    title: "Project title",
-                    description: "Add a short description of the project and your contribution.",
+                    title: "Media Sphere",
+                    description: "An AI-powered media player that transforms passive video streaming into an intelligent, interactive experience.",
                     image: "",
-                    technologies: [],
-                    website: "",
-                    repository: ""
+                    technologies: ["TensorFlow", "Python", "Web"],
+                    website: "https://media-sphere.vercel.app/",
+                    repository: "https://github.com/ivansojivarghese/Media-Sphere"
                 }
             ],
 
