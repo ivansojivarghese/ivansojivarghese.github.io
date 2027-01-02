@@ -1918,6 +1918,9 @@ function showFeaturedProjects() {
             image.src = project.image;
             image.alt = `${project.title} preview`;
             image.loading = 'lazy';
+            if (project.imagePosition) {
+                image.style.objectPosition = project.imagePosition;
+            }
             card.appendChild(image);
         }
 
