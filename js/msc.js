@@ -215,6 +215,15 @@ var wH = window.outerHeight, // height
                     technologies: ["jax", "pytorch", "machine learning theory", "zero-order optimization"],
                     website: "https://www.researchgate.net/publication/404921295_Gradient_Estimation_over_Discrete_Branches_in_Machine_Learning_Libraries",
                     repository: "https://github.com/ivansojivarghese/NTU-FYP"
+                },
+                {
+                    title: "Preference Modeling: NTU's SC4000 ML Project",
+                    description: "This project presents a comprehensive approach to predicting human preferences for large language model (LLM) outputs in a multi-model ranking scenario. We combine knowledge distillation techniques with novel NLP-based preference modeling that integrates logical consistency and human-aligned desirability metrics.",
+                    image: "ext/png/featured_3.png",
+                    language: "Python",
+                    technologies: ["chatbot eval", "knowledge distillation", "preference modeling", "transformers"],
+                    website: "https://doi.org/10.13140/RG.2.2.34192.78084",
+                    repository: "https://github.com/ivansojivarghese/SC4000-Machine-Learning"
                 }
             ],
 
