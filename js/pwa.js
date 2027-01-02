@@ -1799,7 +1799,7 @@ function showWorkExp() {
             .join("");
         expDiv.innerHTML = `
             <h5 class="paragraph_single">${exp.title}</h5>
-            <p class="paragraph_single">${exp.website ? `<a href="${exp.website}" target="_blank" rel="noopener noreferrer">${exp.company}</a>` : exp.company}</p>
+            <p class="paragraph_single">${exp.website ? `<a class="hoverB trs" href="${exp.website}" target="_blank" rel="noopener noreferrer">${exp.company}</a>` : exp.company}</p>
             <p class="paragraph_single mini">${durationToText(exp.duration)}</p>
             <p class="paragraph_single mini">${exp.location}</p>
             <p class="paragraph_single inline"><span class="tile expertise_tile">${exp.commitment}</span></p>
@@ -1819,7 +1819,7 @@ function showEduExp() {
         expDiv.classList.add('work-exp');
         expDiv.innerHTML = `
             <p class="paragraph_single edu-degree">${exp.degree}</p>
-            <p class="paragraph_single">${exp.website ? `<a href="${exp.website}" target="_blank" rel="noopener noreferrer">${exp.institution}</a>` : exp.institution}</p>
+            <p class="paragraph_single">${exp.website ? `<a class="hoverB trs" href="${exp.website}" target="_blank" rel="noopener noreferrer">${exp.institution}</a>` : exp.institution}</p>
             <p class="paragraph_single mini">${durationToText(exp.duration)}</p>
             <p class="paragraph_single mini">${exp.location}</p>
         `;
