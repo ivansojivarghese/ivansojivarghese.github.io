@@ -2013,10 +2013,12 @@ function enableScrollbarDragging(scrollbar) {
                 if (smallCursor && bigCursor) {
                     smallCursor.classList.remove('d_n');
                     bigCursor.classList.remove('d_n');
+                    bigCursor.classList.add('extra');
                     smallCursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0)`;
-                    if (!bigCursor.classList.contains('extra')) {
-                        bigCursor.style.transform = `translate3d(calc(${cursorX}px - 0.45rem), calc(${cursorY}px - 0.45rem), 0)`;
-                    }
+                    bigCursor.style.transform = `translate3d(calc(${cursorX}px - 0.6rem), calc(${cursorY}px - 0.6rem), 0)`;
+                }
+                if (typeof hoverActive !== 'undefined') {
+                    hoverActive = true;
                 }
             };
             if (moveEvent.pointerType === 'mouse') {
@@ -2039,12 +2041,20 @@ function enableScrollbarDragging(scrollbar) {
         };
 
         const stopDragging = function(endEvent) {
+            if (typeof hoverActive !== 'undefined') {
+                hoverActive = false;
+            }
             scrollbar.removeEventListener('pointermove', updateScroll);
             scrollbar.removeEventListener('pointerup', stopDragging);
             scrollbar.removeEventListener('pointercancel', stopDragging);
+            const bigCursor = document.querySelector('.cursor.big');
+            if (bigCursor) {
+                bigCursor.classList.remove('extra');
+                bigCursor.style.transform = `translate3d(calc(${endEvent.clientX}px - 0.45rem), calc(${endEvent.clientY}px - 0.45rem), 0)`;
+            }
             if (endEvent.pointerType !== 'mouse') {
                 document.querySelector('.cursor.small')?.classList.add('d_n');
-                document.querySelector('.cursor.big')?.classList.add('d_n');
+                bigCursor?.classList.add('d_n');
             }
         };
 
