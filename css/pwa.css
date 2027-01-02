@@ -370,6 +370,7 @@ p.repoTopics {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+    object-position: right center;
 }
 
 @media screen and (max-width: 800px) {
