@@ -1908,35 +1908,6 @@ function showFeaturedProjects() {
             card.classList.add('shade');
         }
 
-        const mobileImages = Array.isArray(project.mobileImages)
-            ? project.mobileImages.slice(0, 2)
-            : null;
-        if (mobileImages) {
-            card.classList.add('hasMobileImages');
-            while (mobileImages.length < 2) {
-                mobileImages.push('');
-            }
-
-            const mobileImageRow = document.createElement('div');
-            mobileImageRow.className = 'featuredProjectMobileImages';
-            mobileImages.forEach((src, index) => {
-                if (src) {
-                    const image = document.createElement('img');
-                    image.src = src;
-                    image.alt = `${project.title} mobile preview ${index + 1}`;
-                    image.loading = 'lazy';
-                    mobileImageRow.appendChild(image);
-                } else {
-                    const placeholder = document.createElement('div');
-                    placeholder.className = 'featuredProjectMobileImagePlaceholder';
-                    placeholder.setAttribute('role', 'img');
-                    placeholder.setAttribute('aria-label', `${project.title} mobile preview ${index + 1} placeholder`);
-                    mobileImageRow.appendChild(placeholder);
-                }
-            });
-            card.appendChild(mobileImageRow);
-        }
-
         if (project.image) {
             const image = document.createElement('img');
             image.className = 'featuredProjectImage';
@@ -1949,20 +1920,20 @@ function showFeaturedProjects() {
         const content = document.createElement('div');
         content.className = 'featuredProjectContent';
 
-        const title = document.createElement('h5');
-        title.className = 'featuredProjectTitle';
+        const title = document.createElement('p');
+        title.className = 'featuredProjectTitle repoName darkText';
         title.textContent = project.title;
         content.appendChild(title);
 
         const description = document.createElement('p');
-        description.className = 'featuredProjectDescription';
+        description.className = 'featuredProjectDescription repoDesc darkText';
         description.textContent = project.description;
         content.appendChild(description);
 
         const technologies = (project.technologies || []).filter(Boolean);
         if (technologies.length) {
             const technologyList = document.createElement('div');
-            technologyList.className = 'featuredProjectTechnologies';
+            technologyList.className = 'featuredProjectTechnologies repoTopics';
             for (const technology of technologies) {
                 const tag = document.createElement('span');
                 tag.textContent = technology;
@@ -1981,7 +1952,7 @@ function showFeaturedProjects() {
             links.className = 'featuredProjectLinks';
             for (const [label, href] of projectLinks) {
                 const link = document.createElement('a');
-                link.classList.add('hoverB', 'trs');
+                link.classList.add('repoLink', 'hoverB', 'trs');
                 link.href = href;
                 link.target = '_blank';
                 link.rel = 'noopener noreferrer';

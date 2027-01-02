@@ -366,20 +366,6 @@ p.repoTopics {
     object-fit: cover;
 }
 
-.pwa .featuredProjectMobileImages {
-    display: none;
-}
-
-.pwa .featuredProjectMobileImagePlaceholder {
-    aspect-ratio: 9 / 16;
-    border-radius: 0.3rem;
-    background: #D8D8D8;
-}
-
-.pwa .featuredProject.shade .featuredProjectMobileImagePlaceholder {
-    background: #555;
-}
-
 .pwa .featuredProjectContent {
     box-sizing: border-box;
     display: flex;
@@ -389,22 +375,32 @@ p.repoTopics {
 }
 
 .pwa .featuredProjectTitle {
+    padding: 0;
     margin-bottom: 0.75rem;
+    color: #303030;
+    font-size: 1rem;
+    font-weight: bold;
     line-height: 1.3 !important;
 }
 
 .pwa .featuredProjectDescription {
     padding: 0;
     margin-bottom: 1rem;
+    font-weight: normal;
     font-size: 1rem;
-    line-height: 1.5 !important;
+    line-height: 1.5em;
+    display: -webkit-box;
+    line-clamp: 6;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .pwa .featuredProjectTechnologies,
 .pwa .featuredProjectLinks {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.5rem;
 }
 
 .pwa .featuredProjectTechnologies {
@@ -412,22 +408,15 @@ p.repoTopics {
 }
 
 .pwa .featuredProjectTechnologies span {
-    padding: 0.4rem 0.6rem;
-    border-radius: 0.3rem;
+    padding: 0.3rem;
+    border-radius: 0.2rem;
     background: #F4F4F4;
-    font-size: 0.9rem;
+    font-size: 1rem;
+    font-weight: normal;
 }
 
 .pwa .featuredProjectLinks {
     margin-top: auto;
-}
-
-.pwa .featuredProjectLinks a {
-    padding: 0.6rem 0.8rem;
-    border-radius: 0.3rem;
-    background: #303030;
-    color: #FFF;
-    font-size: 0.9rem;
 }
 
 .pwa .featuredProject.shade .featuredProjectTechnologies span {
@@ -440,25 +429,9 @@ p.repoTopics {
     color: #303030;
 }
 
-@media screen and (max-width: 500px) and (orientation: portrait) {
-    .pwa .featuredProject.hasMobileImages .featuredProjectImage {
+@media screen and (max-width: 800px) {
+    .pwa .featuredProjectImage {
         display: none;
-    }
-
-    .pwa .featuredProjectMobileImages {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.75rem;
-        padding: 1rem 1rem 0;
-    }
-
-    .pwa .featuredProjectMobileImages img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 9 / 16;
-        object-fit: contain;
-        border-radius: 0.3rem;
-        background: #F4F4F4;
     }
 }
 
