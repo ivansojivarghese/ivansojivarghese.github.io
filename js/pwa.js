@@ -1959,6 +1959,7 @@ async function fetchPWAInfo() {
     // publications
 
     showPublications();
+    window.attachHoverListeners?.();
 
     const swapToggle = document.querySelector('.pwa .swapToggle');
     var status = Number(localStorage.getItem('primarySegment'));
