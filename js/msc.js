@@ -197,6 +197,23 @@ var wH = window.outerHeight, // height
                     link: "https://medium.com/@liam_47336/strategizing-federated-learning-systems-for-data-sharing-across-major-industries-e008990209df"
                 }
             ],
+            topClicks: [ // top-click-1 through top-click-3 image and caption data
+                {
+                    imagePath: "ext/jpg/top_1.jpg",
+                    alt: "Top photography pick 1",
+                    overlayText: "Top photography pick 1"
+                },
+                {
+                    imagePath: "ext/jpg/top_2.jpg",
+                    alt: "Top photography pick 2",
+                    overlayText: "Top photography pick 2"
+                },
+                {
+                    imagePath: "ext/jpg/top_3.jpg",
+                    alt: "Top photography pick 3",
+                    overlayText: "Top photography pick 3"
+                }
+            ],
             featuredProjects: [ // Project cards to display in #featuredContainer
                 {
                     title: "Media Sphere",

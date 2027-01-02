@@ -18,10 +18,44 @@
     position: relative;
     display: block;
     aspect-ratio: 3 / 4;
+    padding: 0;
+    border: 0;
     overflow: hidden;
     border-radius: .5rem;
     background: #f3f3f3;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
     will-change: transform;
+}
+
+.top-click:focus-visible {
+    outline: .2rem solid #303030;
+    outline-offset: .2rem;
+}
+
+.top-click-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 1.5rem;
+    overflow: auto;
+    background: rgba(48, 48, 48, .92);
+    color: #fff;
+    font-size: clamp(1.1rem, 1.4vw, 1.8rem);
+    line-height: 1.4;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.top-click.show-description .top-click-overlay {
+    opacity: 1;
+    visibility: visible;
 }
 
 .top-click-2 {
