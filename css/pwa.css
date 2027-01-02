@@ -393,6 +393,17 @@ p.repoTopics {
     margin-top: auto;
 }
 
+#scrollBar {
+    touch-action: none;
+}
+
+#scrollBar::before {
+    content: "";
+    position: absolute;
+    inset: -0.5rem -0.75rem;
+    background: transparent;
+}
+
 .pwa .featuredProjectLinks a {
     background: #303030;
     color: #FFF;

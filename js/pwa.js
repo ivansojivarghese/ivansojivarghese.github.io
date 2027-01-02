@@ -1975,6 +1975,61 @@ function showFeaturedProjects() {
     }
 }
 
+function enableScrollbarDragging(scrollbar) {
+    if (!scrollbar || scrollbar.dataset.dragEnabled === 'true') {
+        return;
+    }
+
+    scrollbar.dataset.dragEnabled = 'true';
+    let dragOffset = 0;
+
+    scrollbar.addEventListener('pointerdown', function(event) {
+        if (event.button !== 0) {
+            return;
+        }
+
+        const scrollable = [
+            document.querySelector('.pwa .scrollBarFunction.z-Kk'),
+            document.querySelector('.pwa .scrollBarFunction.z-I'),
+            document.querySelector('.pwa .sections'),
+            document.scrollingElement
+        ].find(element => element && element.clientHeight > 0 && element.scrollHeight > element.clientHeight);
+
+        if (!scrollable) {
+            return;
+        }
+
+        const thumb = scrollbar.getBoundingClientRect();
+        dragOffset = Math.min(thumb.height, Math.max(0, event.clientY - thumb.top));
+        scrollbar.setPointerCapture(event.pointerId);
+        event.preventDefault();
+
+        const updateScroll = function(moveEvent) {
+            const thumbHeight = scrollbar.getBoundingClientRect().height;
+            const maxThumbTop = Math.max(0, window.innerHeight - thumbHeight);
+            const maxScroll = scrollable.scrollHeight - scrollable.clientHeight;
+            if (!maxThumbTop || !maxScroll) {
+                return;
+            }
+
+            const thumbTop = Math.min(maxThumbTop, Math.max(0, moveEvent.clientY - dragOffset));
+            const scrollFraction = thumbTop / maxThumbTop;
+            scrollable.scrollTop = scrollFraction * maxScroll;
+            scrollbar.style.transform = `translateY(${thumbTop}px)`;
+        };
+
+        const stopDragging = function() {
+            scrollbar.removeEventListener('pointermove', updateScroll);
+            scrollbar.removeEventListener('pointerup', stopDragging);
+            scrollbar.removeEventListener('pointercancel', stopDragging);
+        };
+
+        scrollbar.addEventListener('pointermove', updateScroll);
+        scrollbar.addEventListener('pointerup', stopDragging);
+        scrollbar.addEventListener('pointercancel', stopDragging);
+    });
+}
+
 function showDescriptions() {
     const role_title = document.querySelector("#role_title");
     const edu_title = document.querySelector("#edu_title");
@@ -3973,6 +4028,7 @@ function pwaRead() {
                 // if (document.querySelector('.non-pwa').classList.contains("d_n")) {
 
                 pos.sB = document.querySelector('.pwa #scrollBar');
+                enableScrollbarDragging(pos.sB);
 
                 /*} else {
                     pos.sB = document.querySelector('.non-pwa #scrollBar');
