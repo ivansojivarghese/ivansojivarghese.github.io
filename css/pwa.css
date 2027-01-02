@@ -369,11 +369,6 @@ p.repoTopics {
     background: #3D3D3D;
 }
 
-.pwa #featuredContainer .featuredProject.shade p.repoLang {
-    background: #F4F4F4;
-    color: #303030;
-}
-
 .pwa #featuredContainer .featuredProject.shade p.repoTopics span {
     color: #303030;
 }
