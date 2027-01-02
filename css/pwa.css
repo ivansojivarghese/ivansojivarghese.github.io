@@ -395,6 +395,11 @@ p.repoTopics {
 
 #scrollBar {
     touch-action: none;
+    transition: width 0.15s ease;
+}
+
+#scrollBar.scrubbing {
+    width: 0.3rem;
 }
 
 #scrollBar::before {

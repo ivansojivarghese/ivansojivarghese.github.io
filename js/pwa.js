@@ -2001,6 +2001,7 @@ function enableScrollbarDragging(scrollbar) {
 
         const thumb = scrollbar.getBoundingClientRect();
         dragOffset = Math.min(thumb.height, Math.max(0, event.clientY - thumb.top));
+        scrollbar.classList.add('scrubbing');
         scrollbar.setPointerCapture(event.pointerId);
         event.preventDefault();
 
@@ -2047,6 +2048,7 @@ function enableScrollbarDragging(scrollbar) {
             scrollbar.removeEventListener('pointermove', updateScroll);
             scrollbar.removeEventListener('pointerup', stopDragging);
             scrollbar.removeEventListener('pointercancel', stopDragging);
+            scrollbar.classList.remove('scrubbing');
             const bigCursor = document.querySelector('.cursor.big');
             if (bigCursor) {
                 bigCursor.classList.remove('extra');
