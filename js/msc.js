@@ -206,6 +206,15 @@ var wH = window.outerHeight, // height
                     technologies: ["tensorFlow.js", "vercel", "jupyter", "neon db"],
                     website: "https://media-sphere.vercel.app/",
                     repository: "https://github.com/ivansojivarghese/Media-Sphere"
+                },
+                {
+                    title: "Final Year Project (FYP): Bachelor's Thesis",
+                    description: "Automatic Differentiation with Branch Handling - techniques for approximating gradients in non-differentiable branch-heavy functions using AD.",
+                    image: "ext/png/featured_2.png",
+                    language: "Python",
+                    technologies: ["jax", "pytorch", "machine learning theory", "zero-order optimization"],
+                    website: "https://www.researchgate.net/publication/404921295_Gradient_Estimation_over_Discrete_Branches_in_Machine_Learning_Libraries",
+                    repository: "https://github.com/ivansojivarghese/NTU-FYP"
                 }
             ],
 
@@ -236,7 +245,7 @@ var wH = window.outerHeight, // height
         sC_a : [], // split-screen ratio array (mobile/tablet/phablet/touch-device : desktop)
         cH : document.getElementById("control-height"), // dummy element, to check height changes relative to viewport
         uH : document.getElementById("ui-height"), // dummy element, check for URL/interface bar resizing
-        version : "3.15", // site version
+        version : "3.2", // site version
         version_up : "", // version upgrade (if applicable, during maintenance)
         v : 1, // max view time (days)
         i : 1000, // interface timeout (max.)
