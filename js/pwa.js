@@ -1987,18 +1987,26 @@ function enableScrollbarDragging(scrollbar) {
         const trackWidth = 16;
         if (
             event.button !== 0 ||
-            event.clientX < window.innerWidth - trackWidth ||
-            scrollbar.classList.contains('z_O')
+            event.clientX < window.innerWidth - trackWidth
         ) {
             return;
         }
 
+        const pwa = document.querySelector('.pwa');
+        if (!pwa || pwa.classList.contains('d_n') || pwa.classList.contains('z_O')) {
+            return;
+        }
+
         const scrollable = [
-            document.querySelector('.pwa .scrollBarFunction.z-Kk'),
-            document.querySelector('.pwa .scrollBarFunction.z-I'),
-            document.querySelector('.pwa .sections'),
-            document.scrollingElement
-        ].find(element => element && element.clientHeight > 0 && element.scrollHeight > element.clientHeight);
+            document.querySelector('.pwa .scrollBarFunction.z-Kk:not(.z_O)'),
+            document.querySelector('.pwa .scrollBarFunction.z-I:not(.z_O)'),
+            document.querySelector('.pwa .sections:not(.z_O)')
+        ].find(element =>
+            element &&
+            element.getClientRects().length > 0 &&
+            element.clientHeight > 0 &&
+            element.scrollHeight > element.clientHeight
+        );
 
         if (!scrollable) {
             return;
@@ -2017,6 +2025,7 @@ function enableScrollbarDragging(scrollbar) {
             scrollbar.style.transform = `translateY(${thumbTop}px)`;
         }
 
+        scrollbar.classList.remove('z_O');
         scrollbar.classList.add('scrubbing');
         scrollbar.setPointerCapture(event.pointerId);
         event.preventDefault();

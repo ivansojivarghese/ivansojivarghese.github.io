@@ -2539,8 +2539,12 @@
             }, 1000); // check every sec.
             
             $(".scrollBarFunction").scroll(function(event) {
-                var parent = document.querySelector(".scrollBarFunction.z-Kk .scrollBarContainer") || document.querySelector(".scrollBarFunction.z-I .scrollBarContainer") || document.querySelector('.pwa .scrollBarFunction.z-I .scrollBarContainer'),
-                    parentParentTop = Number(window.getComputedStyle(document.querySelector(".pwa .scrollBarFunction")).getPropertyValue("padding-top").slice(0, -2)),
+                var parent = document.querySelector(".scrollBarFunction.z-Kk:not(.z_O) .scrollBarContainer:not(.d_n)") || document.querySelector(".scrollBarFunction.z-I:not(.z_O) .scrollBarContainer:not(.d_n)") || document.querySelector('.pwa .scrollBarFunction.z-I:not(.z_O) .scrollBarContainer:not(.d_n)');
+                if (!parent) {
+                    return;
+                }
+
+                var parentParentTop = Number(window.getComputedStyle(parent.closest(".scrollBarFunction")).getPropertyValue("padding-top").slice(0, -2)),
                     parentTop = parent.getBoundingClientRect().top;
                 
                 scrollBarPos = Math.abs(parentTop - parentParentTop); // get scroll dis.
@@ -2601,7 +2605,7 @@
                     condScrollBar = true;
 
                     // var parentParent = document.querySelector(".scrollBarFunction.z-Kk") || document.querySelector(".scrollBarFunction.z-I") || document.querySelector('.pwa .scrollBarFunction.z-I');
-                    var parent = document.querySelector(".scrollBarFunction.z-Kk .scrollBarContainer") || document.querySelector(".scrollBarFunction.z-I .scrollBarContainer") || document.querySelector('.pwa .scrollBarFunction.z-I .scrollBarContainer');
+                    var parent = document.querySelector(".scrollBarFunction.z-Kk:not(.z_O) .scrollBarContainer:not(.d_n)") || document.querySelector(".scrollBarFunction.z-I:not(.z_O) .scrollBarContainer:not(.d_n)") || document.querySelector('.pwa .scrollBarFunction.z-I:not(.z_O) .scrollBarContainer:not(.d_n)');
 
                     if (parent === null) {
                         if (!op.pwa.s) {
