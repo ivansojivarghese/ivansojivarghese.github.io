@@ -74,7 +74,8 @@ var wH = window.outerHeight, // height
                     commitment: "full-time", // 'full-time', 'part-time', 'casual' or 'freelance'
                     type: "hybrid", // 'onsite', 'remote' or 'hybrid'
                     description: "", // brief description of work experience
-                    skills: [] // relevant skills (ensure comma separated)
+                    skills: [], // relevant skills (ensure comma separated)
+                    website: "https://www.ibm.com/"
                 },
                 {
                     title: "Undergraduate Student Researcher", // designation
@@ -84,7 +85,8 @@ var wH = window.outerHeight, // height
                     commitment: "full-time", // 'full-time', 'part-time', 'casual' or 'freelance'
                     type: "onsite", // 'onsite', 'remote' or 'hybrid'
                     description: "Worked under Prof. Cai Wentong & Dr. Philipp Andelfinger on integrating advanced gradient estimation techniques into ML frameworks to better handle discrete decision branches during training - within the Parallel and Distributed Computing Lab (PDCL) here at NTU.", 
-                    skills: ["PyTorch", "Autodiff", "Optimization"]
+                    skills: ["PyTorch", "Autodiff", "Optimization"],
+                    website: "https://www.ntu.edu.sg/computing"
                 },
                 {
                     title: "Machine Learning Engineer", // designation
@@ -94,7 +96,8 @@ var wH = window.outerHeight, // height
                     commitment: "full-time", // 'full-time', 'part-time', 'casual' or 'freelance'
                     type: "onsite", // 'onsite', 'remote' or 'hybrid'
                     description: "Engineered models that predicted user preferences in head-to-head chatbot comparisons. Optimized for human-aligned responses by capturing key signals and minimizing bias in LLM outputs.",
-                    skills: ["LLMs", "Knowledge Distillation", "NLP", "LoRA/QLoRA", "Model Quantization"] 
+                    skills: ["LLMs", "Knowledge Distillation", "NLP", "LoRA/QLoRA", "Model Quantization"],
+                    website: "https://www.ntu.edu.sg/computing" 
                 },
                 {
                     title: "Software Engineer Intern / Forward Deployed Engineer Intern", // designation
@@ -104,7 +107,8 @@ var wH = window.outerHeight, // height
                     commitment: "full-time", // 'full-time', 'part-time', 'casual' or 'freelance'
                     type: "hybrid", // 'onsite', 'remote' or 'hybrid'
                     description: "Owned and developed custom internal Agentic tools/platforms that streamline code verifications and technical debt assessments by using Python/LangChain agents, LangGraph workflows + RAG pipelines.",
-                    skills: ["Distributed Systems", "Agentic AI", "Observability"] 
+                    skills: ["Distributed Systems", "Agentic AI", "Observability"],
+                    website: "https://www.infosys.com/" 
                 },
                 {
                     title: "Software Engineer Intern", // designation
@@ -114,7 +118,8 @@ var wH = window.outerHeight, // height
                     commitment: "full-time", // 'full-time', 'part-time', 'casual' or 'freelance'
                     type: "onsite", // 'onsite', 'remote' or 'hybrid'
                     description: "Built and maintained production‑grade features for Magento‑based platforms, debugging and optimizing backend PHP/MySQL components to improve system reliability and execution efficiency.",
-                    skills: ["Magento", "PHP", "MySQL"]
+                    skills: ["Magento", "PHP", "MySQL"],
+                    website: "https://www.cloudlab-solutions.com/"
                 },
             ],
             eduExp : [
@@ -123,6 +128,7 @@ var wH = window.outerHeight, // height
                     duration: ["08-2022", "07-2026"], // start and end dates (MM-YYYY format)
                     location: "Singapore", // geographic location/region/city/country/state
                     degree: "Bachelor of Engineering (Honours) in Computer Science", // degree obtained
+                    website: "https://www.ntu.edu.sg/"
                 }
             ],
             volunteerExp: [
