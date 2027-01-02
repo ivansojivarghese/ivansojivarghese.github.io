@@ -650,6 +650,11 @@ function toggleColorMode_e(init) { // toggle between light and dark modes (page 
                 repoBtns[i].classList.add("shade");
             }
 
+            var featuredProjectTiles = document.querySelectorAll('.pwa #featuredContainer .featuredProject');
+            for (var i = 0; i < featuredProjectTiles.length; i++) {
+                featuredProjectTiles[i].classList.add("shade");
+            }
+
             var githubStats = document.querySelectorAll('.pwa .githubStats .githubStat');
             for (var i = 0; i < githubStats.length; i++) {
                 githubStats[i].classList.add("shade");
@@ -878,6 +883,11 @@ function toggleColorMode_e(init) { // toggle between light and dark modes (page 
             var repoBtns = document.querySelectorAll('.pwa .reposContainer .home_buttons');
             for (var i = 0; i < repoBtns.length; i++) {
                 repoBtns[i].classList.remove("shade");
+            }
+
+            var featuredProjectTiles = document.querySelectorAll('.pwa #featuredContainer .featuredProject');
+            for (var i = 0; i < featuredProjectTiles.length; i++) {
+                featuredProjectTiles[i].classList.remove("shade");
             }
 
             var githubStats = document.querySelectorAll('.pwa .githubStats .githubStat');
