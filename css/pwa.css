@@ -352,11 +352,14 @@ p.repoTopics {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(14.5rem, 100%), 1fr));
     grid-auto-rows: 1fr;
+    align-items: stretch;
     gap: 2rem;
     margin-top: 3rem;
 }
 
 .pwa #featuredContainer .featuredProject {
+    box-sizing: border-box;
+    height: 100%;
     min-width: 0;
     overflow: hidden;
     border-radius: 0.5rem;
@@ -371,13 +374,13 @@ p.repoTopics {
     color: #303030;
 }
 
-.pwa #featuredContainer .featuredProject.shade p.repoTopics span,
-.pwa #featuredContainer .featuredProject.shade .featuredProjectLinks a {
+.pwa #featuredContainer .featuredProject.shade p.repoTopics span {
     color: #303030;
 }
 
 .pwa #featuredContainer .featuredProject.shade .featuredProjectLinks a {
-    background: #F4F4F4;
+    background: #303030;
+    color: #FFF;
 }
 
 .pwa .featuredProjectImage {
@@ -393,6 +396,11 @@ p.repoTopics {
     flex-direction: column;
     align-items: flex-start;
     margin-top: auto;
+}
+
+.pwa .featuredProjectLinks a {
+    background: #303030;
+    color: #FFF;
 }
 
 @media screen and (orientation: landscape) {
