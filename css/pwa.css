@@ -351,6 +351,7 @@ p.repoTopics {
 .pwa #featuredContainer.featuredProjects {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(14.5rem, 100%), 1fr));
+    grid-auto-rows: 1fr;
     gap: 2rem;
     margin-top: 3rem;
 }
