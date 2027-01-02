@@ -200,11 +200,11 @@ var wH = window.outerHeight, // height
             featuredProjects: [ // Project cards to display in #featuredContainer
                 {
                     title: "Project title",
-                    description: "Briefly describe the project and your contribution.",
-                    image: "path/to/project-preview.png",
-                    technologies: ["Technology 1", "Technology 2"],
-                    website: "https://example.com/",
-                    repository: "https://github.com/username/repository"
+                    description: "Add a short description of the project and your contribution.",
+                    image: "",
+                    technologies: [],
+                    website: "",
+                    repository: ""
                 }
             ],
 

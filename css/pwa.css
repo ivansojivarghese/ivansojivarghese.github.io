@@ -341,6 +341,91 @@ p.repoTopics {
     margin-left: 0 !important;
 }
 
+.pwa #featuredContainer.featuredProjects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.pwa #featuredContainer .featuredProject {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: #E4E4E4;
+}
+
+.pwa #featuredContainer .featuredProject.shade {
+    background: #3D3D3D;
+}
+
+.pwa .featuredProjectImage {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.pwa .featuredProjectContent {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1rem;
+}
+
+.pwa .featuredProjectTitle {
+    margin-bottom: 0.75rem;
+    line-height: 1.3 !important;
+}
+
+.pwa .featuredProjectDescription {
+    padding: 0;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1.5 !important;
+}
+
+.pwa .featuredProjectTechnologies,
+.pwa .featuredProjectLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.pwa .featuredProjectTechnologies {
+    margin-bottom: 1rem;
+}
+
+.pwa .featuredProjectTechnologies span {
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.3rem;
+    background: #F4F4F4;
+    font-size: 0.9rem;
+}
+
+.pwa .featuredProjectLinks {
+    margin-top: auto;
+}
+
+.pwa .featuredProjectLinks a {
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.3rem;
+    background: #303030;
+    color: #FFF;
+    font-size: 0.9rem;
+}
+
+.pwa .featuredProject.shade .featuredProjectTechnologies span {
+    background: #F4F4F4;
+    color: #303030;
+}
+
+.pwa .featuredProject.shade .featuredProjectLinks a {
+    background: #F4F4F4;
+    color: #303030;
+}
+
 .pwa .popups {
     position: fixed;
     height: calc(100dvh - calc(env(safe-area-inset-top))) !important;

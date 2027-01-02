@@ -1891,6 +1891,82 @@ function showPublications() {
     }
 }
 
+function showFeaturedProjects() {
+    const featuredContainer = document.querySelector('.pwa #featuredContainer');
+
+    if (!featuredContainer) {
+        return;
+    }
+
+    featuredContainer.replaceChildren();
+    featuredContainer.classList.add('featuredProjects');
+
+    for (const project of dev.info.featuredProjects || []) {
+        const card = document.createElement('article');
+        card.classList.add('featuredProject');
+        if (op.darkMode) {
+            card.classList.add('shade');
+        }
+
+        if (project.image) {
+            const image = document.createElement('img');
+            image.className = 'featuredProjectImage';
+            image.src = project.image;
+            image.alt = `${project.title} preview`;
+            image.loading = 'lazy';
+            card.appendChild(image);
+        }
+
+        const content = document.createElement('div');
+        content.className = 'featuredProjectContent';
+
+        const title = document.createElement('h5');
+        title.className = 'featuredProjectTitle';
+        title.textContent = project.title;
+        content.appendChild(title);
+
+        const description = document.createElement('p');
+        description.className = 'featuredProjectDescription';
+        description.textContent = project.description;
+        content.appendChild(description);
+
+        const technologies = (project.technologies || []).filter(Boolean);
+        if (technologies.length) {
+            const technologyList = document.createElement('div');
+            technologyList.className = 'featuredProjectTechnologies';
+            for (const technology of technologies) {
+                const tag = document.createElement('span');
+                tag.textContent = technology;
+                technologyList.appendChild(tag);
+            }
+            content.appendChild(technologyList);
+        }
+
+        const projectLinks = [
+            ['Live project', project.website],
+            ['Source code', project.repository]
+        ].filter(([, href]) => href);
+
+        if (projectLinks.length) {
+            const links = document.createElement('div');
+            links.className = 'featuredProjectLinks';
+            for (const [label, href] of projectLinks) {
+                const link = document.createElement('a');
+                link.classList.add('hoverB', 'trs');
+                link.href = href;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = label;
+                links.appendChild(link);
+            }
+            content.appendChild(links);
+        }
+
+        card.appendChild(content);
+        featuredContainer.appendChild(card);
+    }
+}
+
 function showDescriptions() {
     const role_title = document.querySelector("#role_title");
     const edu_title = document.querySelector("#edu_title");
@@ -1959,6 +2035,7 @@ async function fetchPWAInfo() {
     // publications
 
     showPublications();
+    showFeaturedProjects();
     window.attachHoverListeners?.();
 
     const swapToggle = document.querySelector('.pwa .swapToggle');
