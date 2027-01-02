@@ -2005,6 +2005,26 @@ function enableScrollbarDragging(scrollbar) {
         event.preventDefault();
 
         const updateScroll = function(moveEvent) {
+            const cursorX = moveEvent.clientX;
+            const cursorY = moveEvent.clientY;
+            const updateCursor = function() {
+                const smallCursor = document.querySelector('.cursor.small');
+                const bigCursor = document.querySelector('.cursor.big');
+                if (smallCursor && bigCursor) {
+                    smallCursor.classList.remove('d_n');
+                    bigCursor.classList.remove('d_n');
+                    smallCursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0)`;
+                    if (!bigCursor.classList.contains('extra')) {
+                        bigCursor.style.transform = `translate3d(calc(${cursorX}px - 0.45rem), calc(${cursorY}px - 0.45rem), 0)`;
+                    }
+                }
+            };
+            if (moveEvent.pointerType === 'mouse') {
+                updateCursor();
+            } else {
+                window.requestAnimationFrame(updateCursor);
+            }
+
             const thumbHeight = scrollbar.getBoundingClientRect().height;
             const maxThumbTop = Math.max(0, window.innerHeight - thumbHeight);
             const maxScroll = scrollable.scrollHeight - scrollable.clientHeight;
@@ -2018,10 +2038,14 @@ function enableScrollbarDragging(scrollbar) {
             scrollbar.style.transform = `translateY(${thumbTop}px)`;
         };
 
-        const stopDragging = function() {
+        const stopDragging = function(endEvent) {
             scrollbar.removeEventListener('pointermove', updateScroll);
             scrollbar.removeEventListener('pointerup', stopDragging);
             scrollbar.removeEventListener('pointercancel', stopDragging);
+            if (endEvent.pointerType !== 'mouse') {
+                document.querySelector('.cursor.small')?.classList.add('d_n');
+                document.querySelector('.cursor.big')?.classList.add('d_n');
+            }
         };
 
         scrollbar.addEventListener('pointermove', updateScroll);
