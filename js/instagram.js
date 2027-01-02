@@ -78,6 +78,7 @@ function initializeTopClicks() {
     let topClicksOffsets = Array.from(topClicks, () => 0);
 
     topClicks.forEach((card, index) => {
+        card.classList.add("hoverB", "trs");
         const project = topClickData[index];
         if (!project || !project.imagePath) {
             card.classList.remove("is-loading");
@@ -127,6 +128,7 @@ function initializeTopClicks() {
             }
         });
     });
+    window.attachHoverListeners?.();
 
     function updateTopClicksParallax() {
         topClicksFrame = 0;

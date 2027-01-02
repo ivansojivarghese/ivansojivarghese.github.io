@@ -46,6 +46,7 @@
     overflow: auto;
     background: rgba(48, 48, 48, .92);
     color: #fff;
+    font-family: Poppins, sans-serif;
     font-size: clamp(1.1rem, 1.4vw, 1.8rem);
     line-height: 1.4;
     opacity: 0;
