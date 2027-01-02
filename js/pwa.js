@@ -1902,8 +1902,12 @@ function showFeaturedProjects() {
     featuredContainer.classList.add('featuredProjects');
 
     for (const project of dev.info.featuredProjects || []) {
-        const card = document.createElement('article');
-        card.classList.add('featuredProject');
+        const card = document.createElement('div');
+        card.classList.add('home_buttons', 'lightBackground', 'featuredProject');
+        card.dataset.repo = project.title;
+        card.dataset.repoUrl = project.repository || '';
+        card.dataset.repoDesc = project.description || '';
+        card.dataset.repoLang = project.language || '';
         if (op.darkMode) {
             card.classList.add('shade');
         }
@@ -1917,52 +1921,50 @@ function showFeaturedProjects() {
             card.appendChild(image);
         }
 
-        const content = document.createElement('div');
-        content.className = 'featuredProjectContent';
-
         const title = document.createElement('p');
-        title.className = 'featuredProjectTitle repoName darkText';
+        title.className = 'repoName darkText';
         title.textContent = project.title;
-        content.appendChild(title);
+        card.appendChild(title);
+
+        if (project.language) {
+            const language = document.createElement('p');
+            language.className = 'repoLang';
+            language.textContent = project.language;
+            card.appendChild(language);
+        }
 
         const description = document.createElement('p');
-        description.className = 'featuredProjectDescription repoDesc darkText';
+        description.className = 'repoDesc darkText';
         description.textContent = project.description;
-        content.appendChild(description);
+        card.appendChild(description);
 
         const technologies = (project.technologies || []).filter(Boolean);
         if (technologies.length) {
-            const technologyList = document.createElement('div');
-            technologyList.className = 'featuredProjectTechnologies repoTopics';
+            const technologyList = document.createElement('p');
+            technologyList.className = 'repoTopics';
             for (const technology of technologies) {
                 const tag = document.createElement('span');
                 tag.textContent = technology;
                 technologyList.appendChild(tag);
             }
-            content.appendChild(technologyList);
+            card.appendChild(technologyList);
         }
 
         const projectLinks = [
-            ['Live project', project.website],
-            ['Source code', project.repository]
+            ['live', project.website],
+            ['view', project.repository]
         ].filter(([, href]) => href);
 
-        if (projectLinks.length) {
-            const links = document.createElement('div');
-            links.className = 'featuredProjectLinks';
-            for (const [label, href] of projectLinks) {
-                const link = document.createElement('a');
-                link.classList.add('repoLink', 'hoverB', 'trs');
-                link.href = href;
-                link.target = '_blank';
-                link.rel = 'noopener noreferrer';
-                link.textContent = label;
-                links.appendChild(link);
-            }
-            content.appendChild(links);
+        for (const [label, href] of projectLinks) {
+            const link = document.createElement('a');
+            link.classList.add('repoLink', 'hoverB', 'trs');
+            link.href = href;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = label;
+            card.appendChild(link);
         }
 
-        card.appendChild(content);
         featuredContainer.appendChild(card);
     }
 }

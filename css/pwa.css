@@ -227,7 +227,8 @@ body {
     gap: 2rem;
 }
 
-.pwa .reposContainer .home_buttons {
+.pwa .reposContainer .home_buttons,
+.pwa #featuredContainer .featuredProject {
     background: #E4E4E4;
     width: 100%;
     min-width: 0;
@@ -236,7 +237,8 @@ body {
     flex-direction: column;
 }
 
-.pwa .reposContainer .home_buttons p {
+.pwa .reposContainer .home_buttons p,
+.pwa #featuredContainer .featuredProject p {
     color: #303030;
     padding: 1rem 0;
     text-transform: initial;
@@ -249,7 +251,8 @@ body {
     font-size: 1rem;
 }
 
-.pwa .reposContainer .home_buttons p.repoLang {
+.pwa .reposContainer .home_buttons p.repoLang,
+.pwa #featuredContainer .featuredProject p.repoLang {
     width: fit-content;
     background: #303030;
     padding: 0.5rem;
@@ -260,19 +263,22 @@ body {
     font-size: 1rem;
 }
 
-.pwa .reposContainer .home_buttons p.repoForked {
+.pwa .reposContainer .home_buttons p.repoForked,
+.pwa #featuredContainer .featuredProject p.repoForked {
     text-transform: uppercase;
     letter-spacing: 0.15em;
     background: #A10000;
 }
 
-.pwa .reposContainer .home_buttons p.repoLink {
+.pwa .reposContainer .home_buttons p.repoLink,
+.pwa #featuredContainer .featuredProject p.repoLink {
     font-size: 0.8rem;
     color: #007bff;
     text-decoration: underline;
 }
 
-.pwa .reposContainer .home_buttons p.repoDesc {
+.pwa .reposContainer .home_buttons p.repoDesc,
+.pwa #featuredContainer .featuredProject p.repoDesc {
     font-weight: normal;
     line-height: 1.5em;
     margin-bottom: 1rem;
@@ -291,7 +297,8 @@ p.repoName {
     line-height: 1.3em !important;
 }
 
-.pwa .reposContainer .home_buttons p.repoTopics span {
+.pwa .reposContainer .home_buttons p.repoTopics span,
+.pwa #featuredContainer .featuredProject p.repoTopics span {
     background: #f4f4f4;
     border-radius: 0.2rem;
     margin-right: 0.5rem;
@@ -343,7 +350,7 @@ p.repoTopics {
 
 .pwa #featuredContainer.featuredProjects {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(14.5rem, 100%), 1fr));
     gap: 2rem;
     margin-top: 3rem;
 }
@@ -352,7 +359,6 @@ p.repoTopics {
     min-width: 0;
     overflow: hidden;
     border-radius: 0.5rem;
-    background: #E4E4E4;
 }
 
 .pwa #featuredContainer .featuredProject.shade {
@@ -364,69 +370,6 @@ p.repoTopics {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-}
-
-.pwa .featuredProjectContent {
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: 1rem;
-}
-
-.pwa .featuredProjectTitle {
-    padding: 0;
-    margin-bottom: 0.75rem;
-    color: #303030;
-    font-size: 1rem;
-    font-weight: bold;
-    line-height: 1.3 !important;
-}
-
-.pwa .featuredProjectDescription {
-    padding: 0;
-    margin-bottom: 1rem;
-    font-weight: normal;
-    font-size: 1rem;
-    line-height: 1.5em;
-    display: -webkit-box;
-    line-clamp: 6;
-    -webkit-line-clamp: 6;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.pwa .featuredProjectTechnologies,
-.pwa .featuredProjectLinks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.pwa .featuredProjectTechnologies {
-    margin-bottom: 1rem;
-}
-
-.pwa .featuredProjectTechnologies span {
-    padding: 0.3rem;
-    border-radius: 0.2rem;
-    background: #F4F4F4;
-    font-size: 1rem;
-    font-weight: normal;
-}
-
-.pwa .featuredProjectLinks {
-    margin-top: auto;
-}
-
-.pwa .featuredProject.shade .featuredProjectTechnologies span {
-    background: #F4F4F4;
-    color: #303030;
-}
-
-.pwa .featuredProject.shade .featuredProjectLinks a {
-    background: #F4F4F4;
-    color: #303030;
 }
 
 @media screen and (max-width: 800px) {
