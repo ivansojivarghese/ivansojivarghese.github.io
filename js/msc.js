@@ -197,6 +197,16 @@ var wH = window.outerHeight, // height
                     link: "https://medium.com/@liam_47336/strategizing-federated-learning-systems-for-data-sharing-across-major-industries-e008990209df"
                 }
             ],
+            featuredProjects: [ // Project cards to display in #featuredContainer
+                {
+                    title: "Project title",
+                    description: "Briefly describe the project and your contribution.",
+                    image: "path/to/project-preview.png",
+                    technologies: ["Technology 1", "Technology 2"],
+                    website: "https://example.com/",
+                    repository: "https://github.com/username/repository"
+                }
+            ],
 
             /// -- NOT IN USE BELOW
 
