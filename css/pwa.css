@@ -366,6 +366,20 @@ p.repoTopics {
     object-fit: cover;
 }
 
+.pwa .featuredProjectMobileImages {
+    display: none;
+}
+
+.pwa .featuredProjectMobileImagePlaceholder {
+    aspect-ratio: 9 / 16;
+    border-radius: 0.3rem;
+    background: #D8D8D8;
+}
+
+.pwa .featuredProject.shade .featuredProjectMobileImagePlaceholder {
+    background: #555;
+}
+
 .pwa .featuredProjectContent {
     box-sizing: border-box;
     display: flex;
@@ -424,6 +438,28 @@ p.repoTopics {
 .pwa .featuredProject.shade .featuredProjectLinks a {
     background: #F4F4F4;
     color: #303030;
+}
+
+@media screen and (max-width: 500px) and (orientation: portrait) {
+    .pwa .featuredProject.hasMobileImages .featuredProjectImage {
+        display: none;
+    }
+
+    .pwa .featuredProjectMobileImages {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        padding: 1rem 1rem 0;
+    }
+
+    .pwa .featuredProjectMobileImages img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        object-fit: contain;
+        border-radius: 0.3rem;
+        background: #F4F4F4;
+    }
 }
 
 .pwa .popups {

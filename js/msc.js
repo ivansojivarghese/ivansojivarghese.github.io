@@ -202,6 +202,7 @@ var wH = window.outerHeight, // height
                     title: "Media Sphere",
                     description: "An AI-powered media player that transforms passive video streaming into an intelligent, interactive experience.",
                     image: "ext/png/featured_1.png",
+                    mobileImages: ["ext/png/featured_1_mobile.png", "ext/png/featured_1_mobile2.png"],
                     technologies: ["TensorFlow", "Python", "Jupyter", "Web"],
                     website: "https://media-sphere.vercel.app/",
                     repository: "https://github.com/ivansojivarghese/Media-Sphere"

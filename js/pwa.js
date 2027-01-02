@@ -1908,6 +1908,35 @@ function showFeaturedProjects() {
             card.classList.add('shade');
         }
 
+        const mobileImages = Array.isArray(project.mobileImages)
+            ? project.mobileImages.slice(0, 2)
+            : null;
+        if (mobileImages) {
+            card.classList.add('hasMobileImages');
+            while (mobileImages.length < 2) {
+                mobileImages.push('');
+            }
+
+            const mobileImageRow = document.createElement('div');
+            mobileImageRow.className = 'featuredProjectMobileImages';
+            mobileImages.forEach((src, index) => {
+                if (src) {
+                    const image = document.createElement('img');
+                    image.src = src;
+                    image.alt = `${project.title} mobile preview ${index + 1}`;
+                    image.loading = 'lazy';
+                    mobileImageRow.appendChild(image);
+                } else {
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'featuredProjectMobileImagePlaceholder';
+                    placeholder.setAttribute('role', 'img');
+                    placeholder.setAttribute('aria-label', `${project.title} mobile preview ${index + 1} placeholder`);
+                    mobileImageRow.appendChild(placeholder);
+                }
+            });
+            card.appendChild(mobileImageRow);
+        }
+
         if (project.image) {
             const image = document.createElement('img');
             image.className = 'featuredProjectImage';
