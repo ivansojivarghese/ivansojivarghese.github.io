@@ -1955,6 +1955,8 @@ function showFeaturedProjects() {
             ['view', project.repository]
         ].filter(([, href]) => href);
 
+        const links = document.createElement('div');
+        links.className = 'featuredProjectLinks';
         for (const [label, href] of projectLinks) {
             const link = document.createElement('a');
             link.classList.add('repoLink', 'hoverB', 'trs');
@@ -1962,8 +1964,9 @@ function showFeaturedProjects() {
             link.target = '_blank';
             link.rel = 'noopener noreferrer';
             link.textContent = label;
-            card.appendChild(link);
+            links.appendChild(link);
         }
+        card.appendChild(links);
 
         featuredContainer.appendChild(card);
     }
