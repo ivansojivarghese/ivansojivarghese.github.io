@@ -398,6 +398,10 @@ p.repoTopics {
     transition: width 0.15s ease;
 }
 
+#scrollBar.z_O {
+    pointer-events: none;
+}
+
 #scrollBar.scrubbing {
     width: 0.3rem;
 }

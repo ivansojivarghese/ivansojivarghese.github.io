@@ -1983,8 +1983,13 @@ function enableScrollbarDragging(scrollbar) {
     scrollbar.dataset.dragEnabled = 'true';
     let dragOffset = 0;
 
-    scrollbar.addEventListener('pointerdown', function(event) {
-        if (event.button !== 0) {
+    document.addEventListener('pointerdown', function(event) {
+        const trackWidth = 16;
+        if (
+            event.button !== 0 ||
+            event.clientX < window.innerWidth - trackWidth ||
+            scrollbar.classList.contains('z_O')
+        ) {
             return;
         }
 
@@ -2000,7 +2005,18 @@ function enableScrollbarDragging(scrollbar) {
         }
 
         const thumb = scrollbar.getBoundingClientRect();
-        dragOffset = Math.min(thumb.height, Math.max(0, event.clientY - thumb.top));
+        const clickedThumb = event.clientY >= thumb.top && event.clientY <= thumb.bottom;
+        dragOffset = clickedThumb
+            ? Math.min(thumb.height, Math.max(0, event.clientY - thumb.top))
+            : thumb.height / 2;
+        const maxThumbTop = Math.max(0, window.innerHeight - thumb.height);
+        const maxScroll = scrollable.scrollHeight - scrollable.clientHeight;
+        if (!clickedThumb && maxThumbTop && maxScroll) {
+            const thumbTop = Math.min(maxThumbTop, Math.max(0, event.clientY - dragOffset));
+            scrollable.scrollTop = (thumbTop / maxThumbTop) * maxScroll;
+            scrollbar.style.transform = `translateY(${thumbTop}px)`;
+        }
+
         scrollbar.classList.add('scrubbing');
         scrollbar.setPointerCapture(event.pointerId);
         event.preventDefault();
@@ -2063,7 +2079,7 @@ function enableScrollbarDragging(scrollbar) {
         scrollbar.addEventListener('pointermove', updateScroll);
         scrollbar.addEventListener('pointerup', stopDragging);
         scrollbar.addEventListener('pointercancel', stopDragging);
-    });
+    }, true);
 }
 
 function showDescriptions() {
