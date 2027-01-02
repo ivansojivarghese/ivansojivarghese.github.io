@@ -201,17 +201,17 @@ var wH = window.outerHeight, // height
                 {
                     imagePath: "ext/jpg/top_1.jpg",
                     alt: "Top photography pick 1",
-                    overlayText: "The everyday. Singapore."
+                    overlayText: "The everyday."
                 },
                 {
                     imagePath: "ext/jpg/top_2.jpg",
                     alt: "Top photography pick 2",
-                    overlayText: "Visual cues. Singapore."
+                    overlayText: "Visual cues."
                 },
                 {
                     imagePath: "ext/jpg/top_3.jpg",
                     alt: "Top photography pick 3",
-                    overlayText: "Little Oman. Singapore."
+                    overlayText: "Little Oman."
                 }
             ],
             featuredProjects: [ // Project cards to display in #featuredContainer

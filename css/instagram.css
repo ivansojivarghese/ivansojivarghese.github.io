@@ -35,6 +35,12 @@
     outline-offset: .2rem;
 }
 
+@media (pointer: coarse) {
+    .top-click {
+        cursor: default;
+    }
+}
+
 .top-click-overlay {
     position: absolute;
     inset: 0;
